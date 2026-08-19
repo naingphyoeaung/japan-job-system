@@ -1,0 +1,2404 @@
+/* =========================================================
+   STUDENT DETAIL PAGE
+   CLEAN MODERN DESIGN
+========================================================= */
+
+.detail-page {
+  min-height: 100vh;
+  padding: 28px 40px 60px;
+  box-sizing: border-box;
+
+  background: #f4f6f9;
+}
+
+
+/* =========================================================
+   TOP ACTION BAR
+========================================================= */
+
+.detail-topbar {
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto 20px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 16px;
+}
+
+.detail-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* =========================================================
+   PROFESSIONAL DETAIL ACTION BUTTONS
+========================================================= */
+
+.detail-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+
+/* ---------------------------------------------------------
+   BASE
+--------------------------------------------------------- */
+
+.detail-icon-btn {
+  position: relative;
+
+  min-width: 44px;
+  height: 44px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 8px;
+
+  padding: 0 14px;
+
+  border-radius: 10px;
+
+  background: #ffffff;
+
+  border: 1px solid #e5e7eb;
+
+  color: #374151;
+
+  font-size: 13px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  box-sizing: border-box;
+
+  overflow: hidden;
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.25s ease,
+    border-color 0.25s ease,
+    background 0.25s ease,
+    color 0.25s ease;
+}
+
+
+/* ---------------------------------------------------------
+   ICON
+--------------------------------------------------------- */
+
+.detail-icon-btn svg {
+  width: 18px;
+  height: 18px;
+
+  fill: none;
+
+  stroke: currentColor;
+
+  stroke-width: 2;
+
+  stroke-linecap: round;
+  stroke-linejoin: round;
+
+  transition:
+    transform 0.25s ease;
+}
+
+
+/* ---------------------------------------------------------
+   HOVER
+--------------------------------------------------------- */
+
+.detail-icon-btn:hover {
+  transform: translateY(-2px);
+
+  box-shadow:
+    0 7px 18px rgba(15, 23, 42, 0.10);
+}
+
+.detail-icon-btn:active {
+  transform: translateY(0) scale(0.97);
+}
+
+
+/* =========================================================
+   BACK
+========================================================= */
+
+.detail-icon-btn.back:hover {
+  background: #f8fafc;
+
+  border-color: #cbd5e1;
+
+  color: #475569;
+}
+
+.detail-icon-btn.back:hover svg {
+  transform: translateX(-3px);
+}
+
+
+/* =========================================================
+   EDIT
+========================================================= */
+
+.detail-icon-btn.edit:hover {
+  background: #eff6ff;
+
+  border-color: #93c5fd;
+
+  color: #2563eb;
+}
+
+.detail-icon-btn.edit:hover svg {
+  transform:
+    rotate(-8deg)
+    scale(1.08);
+}
+
+
+/* =========================================================
+   PRINT
+========================================================= */
+
+.detail-icon-btn.print:hover {
+  background: #f3f4f6;
+
+  border-color: #9ca3af;
+
+  color: #111827;
+}
+
+.detail-icon-btn.print:hover svg {
+  transform:
+    translateY(-2px)
+    scale(1.08);
+}
+
+
+/* =========================================================
+   SHINE ANIMATION
+========================================================= */
+
+.detail-icon-btn::before {
+  content: "";
+
+  position: absolute;
+
+  top: 0;
+  left: -120%;
+
+  width: 70%;
+  height: 100%;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255,255,255,0.65),
+    transparent
+  );
+
+  transform: skewX(-20deg);
+
+  transition: left 0.5s ease;
+
+  pointer-events: none;
+}
+
+.detail-icon-btn:hover::before {
+  left: 130%;
+}
+
+
+/* =========================================================
+   FOCUS
+========================================================= */
+
+.detail-icon-btn:focus-visible {
+  outline: none;
+
+  box-shadow:
+    0 0 0 3px rgba(37, 99, 235, 0.15),
+    0 6px 16px rgba(15, 23, 42, 0.08);
+}
+
+
+/* =========================================================
+   MAIN RESUME CARD
+========================================================= */
+
+.resume {
+  width: 100%;
+  max-width: 1120px;
+
+  margin: 0 auto;
+  padding: 40px 44px;
+
+  box-sizing: border-box;
+
+  background: #fff;
+
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+
+  box-shadow:
+    0 8px 30px rgba(15, 23, 42, 0.07);
+}
+
+
+/* =========================================================
+   STUDENT PROFILE HEADER
+========================================================= */
+
+.student-profile-header {
+  width: 100%;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 20px;
+
+  margin-bottom: 30px;
+  padding: 20px 22px;
+
+  box-sizing: border-box;
+
+  background: #fff;
+
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+}
+
+.student-profile-title {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+
+  min-width: 0;
+}
+
+.student-profile-icon {
+  width: 46px;
+  height: 46px;
+
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #eff6ff;
+
+  border: 1px solid #dbeafe;
+  border-radius: 10px;
+
+  font-size: 22px;
+}
+
+.student-profile-title h1 {
+  margin: 0;
+
+  color: #111827;
+
+  font-size: 25px;
+  line-height: 1.3;
+  font-weight: 750;
+}
+
+.student-profile-title p {
+  margin: 4px 0 0;
+
+  color: #6b7280;
+
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.student-profile-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.student-profile-meta span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 32px;
+
+  padding: 0 12px;
+
+  background: #f8fafc;
+
+  border: 1px solid #e5e7eb;
+  border-radius: 7px;
+
+  color: #4b5563;
+
+  font-size: 12px;
+  font-weight: 600;
+}
+
+
+/* =========================================================
+   SECTION
+========================================================= */
+
+.resume-section {
+  width: 100%;
+  margin-bottom: 32px;
+
+  box-sizing: border-box;
+}
+
+.resume-section h2 {
+  margin: 0 0 14px;
+
+  padding: 10px 14px;
+
+  background: #f8fafc;
+
+  border-left: 5px solid #2563eb;
+
+  color: #111827;
+
+  font-size: 18px;
+  line-height: 1.4;
+  font-weight: 700;
+
+  box-sizing: border-box;
+}
+
+
+/* =========================================================
+   BASIC INFORMATION
+========================================================= */
+
+.basic-info-section {
+  width: 100%;
+  margin-bottom: 32px;
+
+  box-sizing: border-box;
+}
+
+.basic-info-table {
+  width: 100% !important;
+  max-width: 100% !important;
+
+  border-collapse: separate;
+  border-spacing: 0;
+
+  table-layout: fixed;
+
+  background: #fff;
+
+  border: 1px solid #d9dee7;
+  border-radius: 10px;
+
+  overflow: hidden;
+
+  font-size: 14px;
+
+  box-sizing: border-box;
+}
+
+
+/* ---------------------------------------------------------
+   COLUMN WIDTH
+--------------------------------------------------------- */
+
+.basic-info-table .col-label-1 {
+  width: 100px;
+}
+
+.basic-info-table .col-label-2 {
+  width: 82px;
+}
+
+.basic-info-table .col-label-3 {
+  width: 82px;
+}
+
+.basic-info-table .col-label-4 {
+  width: 82px;
+}
+
+.basic-info-table .col-photo-half {
+  width: 90px !important;
+}
+
+
+/* ---------------------------------------------------------
+   CELLS
+--------------------------------------------------------- */
+
+.basic-info-table th,
+.basic-info-table td {
+  height: 46px;
+
+  padding: 9px 12px;
+
+  border-right: 1px solid #e1e5eb;
+  border-bottom: 1px solid #e1e5eb;
+
+  box-sizing: border-box;
+
+  vertical-align: middle;
+
+  word-break: break-word;
+  overflow-wrap: break-word;
+}
+
+.basic-info-table th {
+  background: #f7f9fc;
+
+  color: #374151;
+
+  text-align: center;
+
+  font-size: 13px;
+  font-weight: 650;
+
+  white-space: nowrap;
+}
+
+.basic-info-table td {
+  background: #fff;
+
+  color: #111827;
+
+  text-align: left;
+
+  font-size: 14px;
+
+  min-width: 0;
+}
+
+.basic-info-table tr:hover td {
+  background: #fbfdff;
+}
+
+.basic-info-table tr > *:last-child {
+  border-right: none;
+}
+
+.basic-info-table tr:last-child > * {
+  border-bottom: none;
+}
+
+
+/* ---------------------------------------------------------
+   PHOTO
+--------------------------------------------------------- */
+
+.basic-photo-cell {
+  width: 180px !important;
+  min-width: 180px !important;
+  max-width: 180px !important;
+
+  height: 270px !important;
+
+  padding: 0 !important;
+
+  background: #fff !important;
+
+  border-right: none !important;
+
+  overflow: hidden;
+
+  text-align: center;
+
+  vertical-align: middle;
+}
+
+.basic-photo-cell img {
+  display: block;
+
+  width: 180px !important;
+  height: 270px !important;
+
+  min-width: 180px !important;
+  min-height: 270px !important;
+
+  max-width: 180px !important;
+  max-height: 270px !important;
+
+  margin: 0 !important;
+  padding: 0 !important;
+
+  object-fit: cover;
+}
+
+.basic-photo-placeholder {
+  width: 100%;
+  height: 270px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #f8fafc;
+
+  color: #9ca3af;
+
+  font-size: 15px;
+  font-weight: 600;
+
+  box-sizing: border-box;
+}
+
+
+/* ---------------------------------------------------------
+   VISITED JAPAN / APPLICATION HISTORY
+--------------------------------------------------------- */
+
+.bottom-right-label {
+  width: 90px !important;
+  min-width: 90px !important;
+  max-width: 90px !important;
+
+  padding: 7px 4px !important;
+
+  background: #f7f9fc !important;
+
+  color: #374151;
+
+  text-align: center !important;
+
+  font-size: 12px;
+
+  font-weight: 650;
+
+  white-space: nowrap;
+}
+
+.bottom-right-value {
+  width: 90px !important;
+  min-width: 90px !important;
+  max-width: 90px !important;
+
+  padding: 7px 4px !important;
+
+  background: #fff !important;
+
+  color: #111827;
+
+  text-align: center !important;
+
+  vertical-align: middle !important;
+
+  word-break: break-word;
+
+  overflow: hidden;
+}
+
+
+/* ---------------------------------------------------------
+   OTHER BASIC CELLS
+--------------------------------------------------------- */
+
+.vision-cell {
+  line-height: 1.5;
+
+  white-space: nowrap;
+
+  overflow: hidden;
+}
+
+.japanese-level-cell {
+  color: #2563eb !important;
+
+  font-weight: 650;
+}
+
+.profile-value {
+  word-break: break-word;
+  white-space: normal;
+}
+
+
+/* =========================================================
+   COMMON RESUME TABLE
+========================================================= */
+
+.resume-table {
+  width: 100%;
+
+  border-top: 1px solid #d1d5db;
+  border-left: 1px solid #d1d5db;
+
+  box-sizing: border-box;
+}
+
+.resume-row {
+  display: grid;
+
+  width: 100%;
+}
+
+.resume-row.two-column {
+  grid-template-columns:
+    120px minmax(0, 1fr)
+    120px minmax(0, 1fr);
+}
+
+.resume-row.three-column {
+  grid-template-columns:
+    120px minmax(0, 1fr)
+    120px minmax(0, 1fr)
+    100px minmax(0, 1fr);
+}
+
+.resume-row.full-row {
+  grid-template-columns:
+    120px minmax(0, 1fr);
+}
+
+.resume-cell {
+  min-width: 0;
+
+  padding: 12px 14px;
+
+  color: #111827;
+
+  font-size: 14px;
+  line-height: 1.6;
+
+  background: #fff;
+
+  border-right: 1px solid #d1d5db;
+  border-bottom: 1px solid #d1d5db;
+
+  box-sizing: border-box;
+
+  word-break: break-word;
+}
+
+.label-cell {
+  display: flex;
+  align-items: center;
+
+  background: #f8fafc;
+
+  color: #374151;
+
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.long-text {
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+
+/* =========================================================
+   JAPANESE PROFILE TOP AREA
+========================================================= */
+
+.profile-top-area {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1fr)
+    180px;
+
+  width: 100%;
+
+  background: #fff;
+
+  border: 1px solid #d9dee7;
+  border-radius: 10px;
+
+  overflow: hidden;
+
+  box-sizing: border-box;
+}
+
+.profile-top-info {
+  display: grid;
+
+  grid-template-columns:
+    110px minmax(0, 1fr)
+    110px minmax(0, 1fr);
+
+  min-width: 0;
+}
+
+.profile-top-info .profile-label {
+  display: flex;
+  align-items: center;
+
+  padding: 10px 12px;
+
+  background: #f7f9fc;
+
+  border-right: 1px solid #e1e5eb;
+  border-bottom: 1px solid #e1e5eb;
+
+  color: #374151;
+
+  font-size: 13px;
+  font-weight: 650;
+
+  white-space: nowrap;
+}
+
+.profile-top-info .profile-value {
+  display: flex;
+  align-items: center;
+
+  min-width: 0;
+
+  padding: 10px 12px;
+
+  background: #fff;
+
+  border-right: 1px solid #e1e5eb;
+  border-bottom: 1px solid #e1e5eb;
+
+  color: #111827;
+
+  word-break: break-word;
+}
+
+.profile-top-area .profile-photo {
+  width: 180px;
+
+  min-height: 270px;
+
+  display: flex;
+  align-items: stretch;
+  justify-content: stretch;
+
+  background: #fff;
+
+  border-left: 1px solid #e1e5eb;
+
+  overflow: hidden;
+
+  box-sizing: border-box;
+}
+
+.profile-top-area .profile-photo img {
+  width: 100%;
+  height: 100%;
+
+  display: block;
+
+  object-fit: cover;
+}
+
+.profile-top-area .profile-photo-placeholder {
+  width: 100%;
+  min-height: 270px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #f8fafc;
+
+  color: #9ca3af;
+
+  font-size: 15px;
+}
+
+
+/* =========================================================
+   EDUCATION
+========================================================= */
+
+.japanese-history-table {
+  width: 100%;
+
+  background: #fff;
+
+  border: 1px solid #d9dee7;
+  border-radius: 10px;
+
+  overflow: hidden;
+
+  box-sizing: border-box;
+}
+
+.education-history-header,
+.education-history-row {
+  display: grid;
+
+  grid-template-columns:
+    130px
+    130px
+    minmax(0, 1.8fr)
+    minmax(0, 1.2fr);
+}
+
+.education-history-header > div,
+.education-history-row > div {
+  min-width: 0;
+  min-height: 46px;
+
+  padding: 10px 12px;
+
+  display: flex;
+  align-items: center;
+
+  border-right: 1px solid #e1e5eb;
+  border-bottom: 1px solid #e1e5eb;
+
+  box-sizing: border-box;
+
+  word-break: break-word;
+}
+
+.education-history-header > div {
+  justify-content: center;
+
+  text-align: center;
+
+  background: #f7f9fc;
+
+  color: #374151;
+
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.education-history-row > div {
+  background: #fff;
+
+  color: #111827;
+
+  font-size: 14px;
+}
+
+.education-history-row:hover > div {
+  background: #fbfdff;
+}
+
+.education-history-header > div:last-child,
+.education-history-row > div:last-child {
+  border-right: none;
+}
+
+
+/* =========================================================
+   WORK HISTORY
+========================================================= */
+
+.work-history-container {
+  width: 100%;
+}
+
+.work-history-block {
+  width: 100%;
+
+  margin-bottom: 18px;
+}
+
+.work-history-header,
+.work-history-row {
+  display: grid;
+
+  grid-template-columns:
+    110px
+    110px
+    minmax(0, 2fr)
+    minmax(120px, 1.2fr)
+    120px
+    120px;
+
+  width: 100%;
+}
+
+.work-history-header {
+  border-top: 1px solid #d9dee7;
+  border-left: 1px solid #d9dee7;
+}
+
+.work-history-row {
+  border-left: 1px solid #d9dee7;
+}
+
+.work-history-header > div,
+.work-history-row > div {
+  min-width: 0;
+  min-height: 46px;
+
+  padding: 10px 12px;
+
+  display: flex;
+  align-items: center;
+
+  border-right: 1px solid #d9dee7;
+  border-bottom: 1px solid #d9dee7;
+
+  box-sizing: border-box;
+
+  word-break: break-word;
+}
+
+.work-history-header > div {
+  justify-content: center;
+
+  text-align: center;
+
+  background: #f7f9fc;
+
+  color: #374151;
+
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.work-history-row > div {
+  background: #fff;
+
+  color: #111827;
+
+  font-size: 14px;
+}
+
+.work-history-row:hover > div {
+  background: #fbfdff;
+}
+
+.work-history-header > div:last-child,
+.work-history-row > div:last-child {
+  border-right: none;
+}
+
+
+/* =========================================================
+   JOB DESCRIPTION
+========================================================= */
+
+.work-description-row {
+  display: grid;
+
+  grid-template-columns:
+    130px
+    minmax(0, 1fr);
+
+  width: 100%;
+
+  border-left: 1px solid #d9dee7;
+}
+
+.work-description-label,
+.work-description-value {
+  min-width: 0;
+  min-height: 70px;
+
+  padding: 12px;
+
+  border-right: 1px solid #d9dee7;
+  border-bottom: 1px solid #d9dee7;
+
+  display: flex;
+  align-items: center;
+
+  box-sizing: border-box;
+
+  word-break: break-word;
+}
+
+.work-description-label {
+  justify-content: center;
+
+  text-align: center;
+
+  background: #f7f9fc;
+
+  color: #374151;
+
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.work-description-value {
+  background: #fff;
+
+  color: #111827;
+
+  font-size: 14px;
+  line-height: 1.6;
+
+  white-space: pre-wrap;
+}
+
+.work-description-row > :last-child {
+  border-right: none;
+}
+
+
+/* =========================================================
+   CERTIFICATE
+========================================================= */
+
+.certificate-history-table {
+  width: 100%;
+
+  background: #fff;
+
+  border: 1px solid #d9dee7;
+  border-radius: 10px;
+
+  overflow: hidden;
+
+  box-sizing: border-box;
+}
+
+.certificate-history-header,
+.certificate-history-row {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 2fr)
+    130px;
+}
+
+.certificate-history-header {
+  background: #f7f9fc;
+
+  color: #374151;
+
+  font-weight: 650;
+}
+
+.certificate-history-header > div,
+.certificate-history-row > div {
+  min-width: 0;
+
+  padding: 11px 13px;
+
+  border-right: 1px solid #d9dee7;
+  border-bottom: 1px solid #d9dee7;
+
+  box-sizing: border-box;
+
+  word-break: break-word;
+}
+
+.certificate-history-row {
+  background: #fff;
+
+  color: #111827;
+
+  font-size: 14px;
+}
+
+.certificate-history-row:hover {
+  background: #fbfdff;
+}
+
+.certificate-history-header > div:last-child,
+.certificate-history-row > div:last-child {
+  border-right: none;
+}
+
+.certificate-history-row:last-child > div {
+  border-bottom: none;
+}
+
+
+/* =========================================================
+   FAMILY
+========================================================= */
+
+.family-table {
+  width: 100%;
+
+  background: #fff;
+
+  border: 1px solid #d9dee7;
+  border-radius: 10px;
+
+  overflow: hidden;
+
+  box-sizing: border-box;
+}
+
+.family-table-header,
+.family-row {
+  display: grid;
+
+  grid-template-columns:
+    1.2fr
+    2fr
+    1fr
+    2fr;
+
+  width: 100%;
+}
+
+.family-table-header > div,
+.family-row > div {
+  min-width: 0;
+
+  padding: 11px 13px;
+
+  border-right: 1px solid #d9dee7;
+  border-bottom: 1px solid #d9dee7;
+
+  box-sizing: border-box;
+
+  word-break: break-word;
+}
+
+.family-table-header {
+  background: #f7f9fc;
+
+  color: #374151;
+
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.family-row {
+  background: #fff;
+
+  color: #111827;
+
+  font-size: 14px;
+}
+
+.family-row:hover {
+  background: #fbfdff;
+}
+
+.family-table-header > div:last-child,
+.family-row > div:last-child {
+  border-right: none;
+}
+
+.family-row:last-child > div {
+  border-bottom: none;
+}
+
+
+/* =========================================================
+   APPLICATION TAGS
+========================================================= */
+
+.level-tag {
+  min-width: 46px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 5px 12px;
+
+  border-radius: 20px;
+
+  background: #eff6ff;
+
+  color: #2563eb;
+
+  border: 1px solid #bfdbfe;
+
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.status-tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 5px 13px;
+
+  border-radius: 20px;
+
+  background: #ecfdf5;
+
+  color: #047857;
+
+  border: 1px solid #a7f3d0;
+
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.status-tag.inactive {
+  background: #fef2f2;
+  color: #dc2626;
+  border-color: #fecaca;
+}
+
+.status-tag.pending {
+  background: #fffbeb;
+  color: #b45309;
+  border-color: #fde68a;
+}
+
+
+/* =========================================================
+   MOTIVATION
+========================================================= */
+
+.motivation-box {
+  min-height: 125px;
+
+  padding: 20px;
+
+  background: #fff;
+
+  border: 1px solid #d9dee7;
+  border-radius: 10px;
+
+  box-sizing: border-box;
+}
+
+.motivation-box p {
+  margin: 0;
+
+  color: #111827;
+
+  font-size: 15px;
+  line-height: 1.9;
+
+  white-space: pre-wrap;
+
+  word-break: break-word;
+}
+
+
+/* =========================================================
+   EMPTY
+========================================================= */
+
+.empty-section {
+  padding: 26px;
+
+  text-align: center;
+
+  background: #fafafa;
+
+  border: 1px dashed #d1d5db;
+  border-radius: 8px;
+
+  color: #9ca3af;
+
+  font-size: 14px;
+}
+
+
+/* =========================================================
+   FOOTER
+========================================================= */
+
+.resume-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 20px;
+
+  margin-top: 36px;
+  padding-top: 15px;
+
+  border-top: 1px solid #d1d5db;
+
+  color: #6b7280;
+
+  font-size: 12px;
+}
+
+
+/* =========================================================
+   NOT FOUND
+========================================================= */
+
+.student-not-found {
+  min-height: 100vh;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 30px;
+
+  background: #f4f6f9;
+
+  box-sizing: border-box;
+}
+
+.not-found-card {
+  width: 100%;
+  max-width: 450px;
+
+  padding: 42px;
+
+  text-align: center;
+
+  background: #fff;
+
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+
+  box-shadow:
+    0 8px 30px rgba(15, 23, 42, 0.07);
+
+  box-sizing: border-box;
+}
+
+.not-found-card h2 {
+  margin: 0 0 10px;
+
+  color: #111827;
+
+  font-size: 24px;
+}
+
+.not-found-card p {
+  margin: 0 0 25px;
+
+  color: #6b7280;
+
+  font-size: 14px;
+}
+
+.not-found-card button {
+  border: none;
+
+  padding: 11px 20px;
+
+  border-radius: 8px;
+
+  background: #2563eb;
+
+  color: #fff;
+
+  font-size: 14px;
+  font-weight: 600;
+
+  cursor: pointer;
+}
+
+.not-found-card button:hover {
+  background: #1d4ed8;
+}
+
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width: 900px) {
+
+  .detail-page {
+    padding: 20px;
+  }
+
+  .resume {
+    padding: 30px;
+  }
+
+  .resume-row.two-column {
+    grid-template-columns:
+      110px minmax(0, 1fr)
+      110px minmax(0, 1fr);
+  }
+
+  .resume-row.three-column {
+    grid-template-columns:
+      110px minmax(0, 1fr)
+      110px minmax(0, 1fr)
+      90px minmax(0, 1fr);
+  }
+
+  .basic-info-section {
+    overflow-x: auto;
+  }
+
+  .basic-info-table {
+    min-width: 760px !important;
+  }
+
+  .profile-top-area {
+    grid-template-columns:
+      minmax(0, 1fr)
+      150px;
+  }
+
+  .profile-top-area .profile-photo {
+    width: 150px;
+  }
+
+  .education-history-header,
+  .education-history-row {
+    grid-template-columns:
+      120px
+      120px
+      minmax(0, 1.8fr)
+      minmax(0, 1.2fr);
+  }
+
+  .work-history-header,
+  .work-history-row {
+    grid-template-columns:
+      95px
+      95px
+      minmax(130px, 2fr)
+      minmax(100px, 1.2fr)
+      100px
+      100px;
+  }
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 650px) {
+
+  .detail-page {
+    padding: 12px;
+  }
+
+  .detail-topbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .detail-actions {
+    width: 100%;
+  }
+
+  .detail-back-btn,
+  .detail-edit-btn,
+  .detail-print-btn {
+    flex: 1;
+  }
+
+  .resume {
+    padding: 20px 16px;
+
+    border-radius: 8px;
+  }
+
+  .student-profile-header {
+    flex-direction: column;
+    align-items: flex-start;
+
+    gap: 16px;
+
+    padding: 18px;
+  }
+
+  .student-profile-title h1 {
+    font-size: 21px;
+  }
+
+  .student-profile-title p {
+    font-size: 12px;
+  }
+
+  .student-profile-meta {
+    width: 100%;
+  }
+
+  .student-profile-meta span {
+    flex: 1;
+    justify-content: center;
+  }
+
+
+  /* Basic Information */
+
+  .basic-info-section {
+    overflow-x: auto;
+  }
+
+  .basic-info-table {
+    min-width: 760px !important;
+  }
+
+
+  /* Common */
+
+  .resume-row.two-column {
+    grid-template-columns:
+      100px minmax(0, 1fr);
+  }
+
+  .resume-row.two-column .resume-cell:nth-child(3) {
+    grid-column: 1;
+  }
+
+  .resume-row.two-column .resume-cell:nth-child(4) {
+    grid-column: 2;
+  }
+
+  .resume-row.three-column {
+    grid-template-columns:
+      100px minmax(0, 1fr);
+  }
+
+
+  /* Profile */
+
+  .profile-top-area {
+    display: block;
+  }
+
+  .profile-top-info {
+    grid-template-columns:
+      100px minmax(0, 1fr);
+  }
+
+  .profile-top-area .profile-photo {
+    width: 100%;
+    height: 220px;
+    min-height: 220px;
+
+    border-left: none;
+    border-top: 1px solid #e1e5eb;
+  }
+
+
+  /* Education */
+
+  .japanese-history-table {
+    overflow-x: auto;
+  }
+
+  .education-history-header,
+  .education-history-row {
+    min-width: 600px;
+
+    grid-template-columns:
+      95px
+      95px
+      minmax(180px, 1.8fr)
+      minmax(120px, 1.2fr);
+  }
+
+
+  /* Work */
+
+  .work-history-container {
+    overflow-x: auto;
+  }
+
+  .work-history-block {
+    min-width: 720px;
+  }
+
+
+  /* Certificate */
+
+  .certificate-history-table {
+    overflow-x: auto;
+  }
+
+  .certificate-history-header,
+  .certificate-history-row {
+    min-width: 500px;
+  }
+
+
+  /* Family */
+
+  .family-table {
+    overflow-x: auto;
+  }
+
+  .family-table-header,
+  .family-row {
+    min-width: 600px;
+  }
+
+
+  /* Description */
+
+  .work-description-row {
+    grid-template-columns:
+      100px
+      minmax(0, 1fr);
+  }
+
+
+  /* Footer */
+
+  .resume-footer {
+    flex-direction: column;
+    align-items: flex-start;
+
+    gap: 6px;
+  }
+}
+
+
+/* =========================================================
+   PRINT
+   A4 PORTRAIT
+   SAME MODERN DESIGN
+========================================================= */
+
+@media print {
+
+  @page {
+    size: A4 portrait;
+    margin: 8mm;
+  }
+
+  *,
+  *::before,
+  *::after {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  html,
+  body {
+    width: 100% !important;
+    min-width: 0 !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+
+    background: #fff !important;
+  }
+
+
+  /* -------------------------------------------------------
+     HIDE APP UI
+  ------------------------------------------------------- */
+
+  .sidebar,
+  .top-navbar,
+  .detail-topbar {
+    display: none !important;
+  }
+
+  .app-layout,
+  .main-area,
+  .page-content {
+    width: 100% !important;
+    min-width: 0 !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+
+    display: block !important;
+
+    background: #fff !important;
+  }
+
+
+  /* -------------------------------------------------------
+     PAGE
+  ------------------------------------------------------- */
+
+  .detail-page {
+    width: 100% !important;
+    min-height: auto !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+
+    background: #fff !important;
+  }
+
+
+  /* -------------------------------------------------------
+     RESUME
+  ------------------------------------------------------- */
+
+  .resume {
+    width: 100% !important;
+    max-width: none !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+
+    background: #fff !important;
+
+    border: none !important;
+    border-radius: 0 !important;
+
+    box-shadow: none !important;
+  }
+
+
+  /* -------------------------------------------------------
+     PROFILE HEADER
+  ------------------------------------------------------- */
+
+  .student-profile-header {
+    margin-bottom: 5mm !important;
+
+    padding: 3mm 4mm !important;
+
+    background: #fff !important;
+
+    border: 1px solid #d9dee7 !important;
+    border-radius: 2mm !important;
+
+    box-shadow: none !important;
+  }
+
+  .student-profile-icon {
+    width: 10mm !important;
+    height: 10mm !important;
+
+    font-size: 15px !important;
+  }
+
+  .student-profile-title h1 {
+    font-size: 17px !important;
+  }
+
+  .student-profile-title p {
+    font-size: 8px !important;
+  }
+
+  .student-profile-meta span {
+    min-height: 7mm !important;
+
+    padding: 0 3mm !important;
+
+    font-size: 8px !important;
+  }
+
+
+  /* -------------------------------------------------------
+     SECTIONS
+  ------------------------------------------------------- */
+
+  .resume-section,
+  .basic-info-section {
+    width: 100% !important;
+
+    margin-bottom: 5mm !important;
+
+    overflow: visible !important;
+
+    box-sizing: border-box !important;
+  }
+
+  .resume-section h2 {
+    margin: 0 0 2.5mm !important;
+
+    padding: 2mm 3mm !important;
+
+    background: #f8fafc !important;
+
+    border-left: 1.2mm solid #2563eb !important;
+
+    color: #111827 !important;
+
+    font-size: 12px !important;
+    line-height: 1.3 !important;
+  }
+
+
+  /* =======================================================
+     BASIC INFORMATION
+  ======================================================= */
+
+  .basic-info-table {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+
+    table-layout: fixed !important;
+
+    border-collapse: collapse !important;
+
+    border: 1px solid #222 !important;
+
+    border-radius: 0 !important;
+
+    overflow: visible !important;
+
+    font-size: 9px !important;
+  }
+
+  .basic-info-table .col-label-1 {
+    width: 23mm !important;
+  }
+
+  .basic-info-table .col-label-2 {
+    width: 18mm !important;
+  }
+
+  .basic-info-table .col-label-3 {
+    width: 18mm !important;
+  }
+
+  .basic-info-table .col-label-4 {
+    width: 18mm !important;
+  }
+
+  .basic-info-table .col-photo-half {
+    width: 20mm !important;
+  }
+
+  .basic-info-table th,
+  .basic-info-table td {
+    height: auto !important;
+
+    padding: 1.7mm 2mm !important;
+
+    border: 1px solid #222 !important;
+
+    font-size: 9px !important;
+
+    line-height: 1.35 !important;
+
+    box-sizing: border-box !important;
+
+    vertical-align: middle !important;
+
+    word-break: break-word !important;
+    overflow-wrap: break-word !important;
+  }
+
+  .basic-info-table th {
+    background: #f7f9fc !important;
+
+    color: #374151 !important;
+
+    text-align: center !important;
+
+    font-weight: 650 !important;
+
+    white-space: nowrap !important;
+  }
+
+  .basic-info-table td {
+    background: #fff !important;
+
+    color: #111827 !important;
+
+    text-align: left !important;
+  }
+
+
+  /* -------------------------------------------------------
+     PHOTO
+  ------------------------------------------------------- */
+
+  .basic-photo-cell {
+    width: 40mm !important;
+    min-width: 40mm !important;
+    max-width: 40mm !important;
+
+    height: 60mm !important;
+    min-height: 60mm !important;
+    max-height: 60mm !important;
+
+    padding: 0 !important;
+
+    background: #fff !important;
+
+    border: 1px solid #222 !important;
+
+    overflow: hidden !important;
+  }
+
+  .basic-photo-cell img {
+    display: block !important;
+
+    width: 40mm !important;
+    height: 60mm !important;
+
+    min-width: 40mm !important;
+    min-height: 60mm !important;
+
+    max-width: 40mm !important;
+    max-height: 60mm !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+
+    object-fit: cover !important;
+  }
+
+  .basic-photo-placeholder {
+    width: 40mm !important;
+    height: 60mm !important;
+
+    min-height: 60mm !important;
+
+    background: #f8fafc !important;
+
+    font-size: 9px !important;
+  }
+
+
+  /* -------------------------------------------------------
+     VISITED JAPAN / APPLICATION HISTORY
+  ------------------------------------------------------- */
+
+  .bottom-right-label {
+    width: 20mm !important;
+    min-width: 20mm !important;
+    max-width: 20mm !important;
+
+    padding: 1.5mm 1mm !important;
+
+    background: #f7f9fc !important;
+
+    color: #374151 !important;
+
+    text-align: center !important;
+
+    font-size: 8px !important;
+
+    white-space: nowrap !important;
+  }
+
+  .bottom-right-value {
+    width: 20mm !important;
+    min-width: 20mm !important;
+    max-width: 20mm !important;
+
+    padding: 1.5mm 1mm !important;
+
+    background: #fff !important;
+
+    color: #111827 !important;
+
+    text-align: center !important;
+
+    font-size: 8px !important;
+
+    overflow: hidden !important;
+
+    word-break: break-word !important;
+  }
+
+
+  /* -------------------------------------------------------
+     COMMON TABLE
+  ------------------------------------------------------- */
+
+  .resume-table {
+    width: 100% !important;
+  }
+
+  .resume-cell {
+    padding: 2mm 2.5mm !important;
+
+    font-size: 9px !important;
+
+    line-height: 1.35 !important;
+  }
+
+  .label-cell {
+    font-size: 8.5px !important;
+  }
+
+
+  /* =======================================================
+     EDUCATION
+  ======================================================= */
+
+  .japanese-history-table {
+    width: 100% !important;
+
+    border: 1px solid #222 !important;
+
+    border-radius: 0 !important;
+
+    overflow: visible !important;
+  }
+
+  .education-history-header,
+  .education-history-row {
+    display: grid !important;
+
+    grid-template-columns:
+      30mm
+      30mm
+      minmax(0, 1.8fr)
+      minmax(0, 1.2fr) !important;
+
+    width: 100% !important;
+  }
+
+  .education-history-header > div,
+  .education-history-row > div {
+    min-width: 0 !important;
+    min-height: 0 !important;
+
+    padding: 2mm 2.5mm !important;
+
+    border-right: 1px solid #222 !important;
+    border-bottom: 1px solid #222 !important;
+
+    font-size: 8.5px !important;
+
+    line-height: 1.35 !important;
+
+    box-sizing: border-box !important;
+
+    word-break: break-word !important;
+  }
+
+  .education-history-header > div {
+    background: #f7f9fc !important;
+
+    font-weight: 650 !important;
+
+    text-align: center !important;
+
+    justify-content: center !important;
+  }
+
+  .education-history-row > div {
+    background: #fff !important;
+  }
+
+  .education-history-header > div:last-child,
+  .education-history-row > div:last-child {
+    border-right: none !important;
+  }
+
+
+  /* =======================================================
+     WORK
+  ======================================================= */
+
+  .work-history-container {
+    width: 100% !important;
+  }
+
+  .work-history-block {
+    width: 100% !important;
+
+    margin-bottom: 4mm !important;
+
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  .work-history-header,
+  .work-history-row {
+    display: grid !important;
+
+    grid-template-columns:
+      25mm
+      25mm
+      minmax(0, 2fr)
+      minmax(0, 1.2fr)
+      27mm
+      27mm !important;
+
+    width: 100% !important;
+  }
+
+  .work-history-header > div,
+  .work-history-row > div {
+    min-width: 0 !important;
+    min-height: 0 !important;
+
+    padding: 2mm !important;
+
+    border-right: 1px solid #222 !important;
+    border-bottom: 1px solid #222 !important;
+
+    font-size: 8.5px !important;
+
+    line-height: 1.35 !important;
+
+    box-sizing: border-box !important;
+
+    word-break: break-word !important;
+  }
+
+  .work-history-header {
+    border-top: 1px solid #222 !important;
+    border-left: 1px solid #222 !important;
+  }
+
+  .work-history-row {
+    border-left: 1px solid #222 !important;
+  }
+
+  .work-history-header > div {
+    background: #f7f9fc !important;
+
+    font-weight: 650 !important;
+
+    text-align: center !important;
+
+    justify-content: center !important;
+  }
+
+  .work-history-row > div {
+    background: #fff !important;
+  }
+
+  .work-history-header > div:last-child,
+  .work-history-row > div:last-child {
+    border-right: none !important;
+  }
+
+
+  /* =======================================================
+     JOB DESCRIPTION
+  ======================================================= */
+
+  .work-description-row {
+    display: grid !important;
+
+    grid-template-columns:
+      32mm
+      minmax(0, 1fr) !important;
+
+    width: 100% !important;
+
+    border-left: 1px solid #222 !important;
+  }
+
+  .work-description-label,
+  .work-description-value {
+    min-height: 18mm !important;
+
+    padding: 2.5mm !important;
+
+    border-right: 1px solid #222 !important;
+    border-bottom: 1px solid #222 !important;
+
+    font-size: 8.5px !important;
+
+    line-height: 1.4 !important;
+
+    box-sizing: border-box !important;
+  }
+
+  .work-description-label {
+    background: #f7f9fc !important;
+
+    font-weight: 650 !important;
+
+    justify-content: center !important;
+
+    text-align: center !important;
+  }
+
+  .work-description-value {
+    background: #fff !important;
+
+    white-space: pre-wrap !important;
+
+    word-break: break-word !important;
+  }
+
+  .work-description-row > :last-child {
+    border-right: none !important;
+  }
+
+
+  /* =======================================================
+     CERTIFICATE
+  ======================================================= */
+
+  .certificate-history-table {
+    width: 100% !important;
+
+    border: 1px solid #222 !important;
+
+    border-radius: 0 !important;
+
+    overflow: visible !important;
+  }
+
+  .certificate-history-header,
+  .certificate-history-row {
+    display: grid !important;
+
+    grid-template-columns:
+      minmax(0, 2fr)
+      35mm !important;
+
+    width: 100% !important;
+  }
+
+  .certificate-history-header > div,
+  .certificate-history-row > div {
+    min-width: 0 !important;
+
+    padding: 2mm 2.5mm !important;
+
+    border-right: 1px solid #222 !important;
+    border-bottom: 1px solid #222 !important;
+
+    font-size: 8.5px !important;
+
+    line-height: 1.35 !important;
+
+    box-sizing: border-box !important;
+
+    word-break: break-word !important;
+  }
+
+  .certificate-history-header {
+    background: #f7f9fc !important;
+
+    font-weight: 650 !important;
+  }
+
+  .certificate-history-header > div:last-child,
+  .certificate-history-row > div:last-child {
+    border-right: none !important;
+  }
+
+
+  /* =======================================================
+     FAMILY
+  ======================================================= */
+
+  .family-table {
+    width: 100% !important;
+
+    border: 1px solid #222 !important;
+
+    border-radius: 0 !important;
+
+    overflow: visible !important;
+  }
+
+  .family-table-header,
+  .family-row {
+    display: grid !important;
+
+    grid-template-columns:
+      1.2fr
+      2fr
+      1fr
+      2fr !important;
+
+    width: 100% !important;
+  }
+
+  .family-table-header > div,
+  .family-row > div {
+    min-width: 0 !important;
+
+    padding: 2mm 2.5mm !important;
+
+    border-right: 1px solid #222 !important;
+    border-bottom: 1px solid #222 !important;
+
+    font-size: 8.5px !important;
+
+    line-height: 1.35 !important;
+
+    box-sizing: border-box !important;
+
+    word-break: break-word !important;
+  }
+
+  .family-table-header {
+    background: #f7f9fc !important;
+
+    font-weight: 650 !important;
+  }
+
+  .family-table-header > div:last-child,
+  .family-row > div:last-child {
+    border-right: none !important;
+  }
+
+
+  /* =======================================================
+     MOTIVATION
+  ======================================================= */
+
+  .motivation-box {
+    min-height: 25mm !important;
+
+    padding: 3.5mm !important;
+
+    background: #fff !important;
+
+    border: 1px solid #222 !important;
+
+    border-radius: 0 !important;
+
+    box-sizing: border-box !important;
+  }
+
+  .motivation-box p {
+    margin: 0 !important;
+
+    font-size: 9px !important;
+
+    line-height: 1.7 !important;
+
+    white-space: pre-wrap !important;
+
+    word-break: break-word !important;
+  }
+
+
+  /* =======================================================
+     EMPTY
+  ======================================================= */
+
+  .empty-section {
+    padding: 4mm !important;
+
+    background: #fafafa !important;
+
+    border: 1px dashed #999 !important;
+
+    border-radius: 0 !important;
+
+    font-size: 8.5px !important;
+  }
+
+
+  /* =======================================================
+     FOOTER
+  ======================================================= */
+
+  .resume-footer {
+    width: 100% !important;
+
+    margin-top: 5mm !important;
+    padding-top: 2.5mm !important;
+
+    border-top: 1px solid #999 !important;
+
+    font-size: 8px !important;
+
+    color: #6b7280 !important;
+  }
+
+
+  /* =======================================================
+     PAGE BREAK
+  ======================================================= */
+
+  .education-history-row,
+  .work-history-row,
+  .work-description-row,
+  .certificate-history-row,
+  .family-row {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  .work-history-block,
+  .motivation-box {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+}

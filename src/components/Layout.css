@@ -1,0 +1,1212 @@
+/* =========================================================
+   GLOBAL RESET
+========================================================= */
+
+html,
+body,
+#root {
+  width: 100%;
+  min-width: 0;
+
+  margin: 0;
+  padding: 0;
+
+  box-sizing: border-box;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+
+/* =========================================================
+   APP
+========================================================= */
+
+.app-layout {
+  width: 100%;
+  min-height: 100vh;
+
+  display: flex;
+
+  margin: 0;
+  padding: 0;
+
+  background: #f5f7fb;
+}
+
+
+/* =========================================================
+   SIDEBAR
+========================================================= */
+
+.sidebar {
+  position: fixed;
+
+  top: 0;
+  left: 0;
+  bottom: 0;
+
+  width: 250px;
+
+  display: flex;
+  flex-direction: column;
+
+  background:
+    linear-gradient(
+      145deg,
+      #ffffff 0%,
+      #f4f7ff 45%,
+      #faf7ff 100%
+    );
+
+  border-right: 1px solid #e5e7eb;
+
+  box-shadow:
+    4px 0 30px rgba(15, 23, 42, 0.06);
+
+  z-index: 1000;
+
+  overflow: hidden;
+
+  transition:
+    width 0.38s cubic-bezier(0.4, 0, 0.2, 1);
+
+  isolation: isolate;
+}
+
+
+/* =========================================================
+   SIDEBAR MOVING LIGHT
+========================================================= */
+
+.sidebar::before {
+  content: "";
+
+  position: absolute;
+
+  width: 280px;
+  height: 280px;
+
+  top: -100px;
+  left: -100px;
+
+  border-radius: 50%;
+
+  background:
+    radial-gradient(
+      circle,
+      rgba(59, 130, 246, 0.18),
+      rgba(59, 130, 246, 0.06) 45%,
+      transparent 70%
+    );
+
+  filter: blur(8px);
+
+  animation:
+    sidebarBlueMove 7s ease-in-out infinite alternate;
+
+  pointer-events: none;
+
+  z-index: -1;
+}
+
+
+.sidebar::after {
+  content: "";
+
+  position: absolute;
+
+  width: 300px;
+  height: 300px;
+
+  right: -150px;
+  bottom: 30px;
+
+  border-radius: 50%;
+
+  background:
+    radial-gradient(
+      circle,
+      rgba(139, 92, 246, 0.16),
+      rgba(139, 92, 246, 0.05) 45%,
+      transparent 70%
+    );
+
+  filter: blur(10px);
+
+  animation:
+    sidebarPurpleMove 9s ease-in-out infinite alternate;
+
+  pointer-events: none;
+
+  z-index: -1;
+}
+
+
+@keyframes sidebarBlueMove {
+
+  0% {
+    transform:
+      translate(0, 0)
+      scale(0.8);
+  }
+
+  50% {
+    transform:
+      translate(100px, 140px)
+      scale(1.15);
+  }
+
+  100% {
+    transform:
+      translate(40px, 330px)
+      scale(1.2);
+  }
+}
+
+
+@keyframes sidebarPurpleMove {
+
+  0% {
+    transform:
+      translate(0, 0)
+      scale(0.8);
+  }
+
+  50% {
+    transform:
+      translate(-120px, -130px)
+      scale(1.2);
+  }
+
+  100% {
+    transform:
+      translate(-50px, -300px)
+      scale(1.15);
+  }
+}
+
+
+/* =========================================================
+   SIDEBAR CONTENT
+========================================================= */
+
+.sidebar > * {
+  position: relative;
+  z-index: 2;
+}
+
+
+/* =========================================================
+   LOGO
+========================================================= */
+
+.sidebar-logo {
+  width: 100%;
+  height: 82px;
+
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+
+  gap: 12px;
+
+  padding: 0 22px;
+
+  border-bottom: 1px solid #eef2f7;
+
+  transition:
+    padding 0.35s ease,
+    gap 0.35s ease;
+}
+
+
+.sidebar-logo img {
+  width: 42px;
+  height: 42px;
+
+  flex-shrink: 0;
+
+  object-fit: contain;
+
+  display: block;
+}
+
+
+.logo-text {
+  min-width: 0;
+
+  display: flex;
+  flex-direction: column;
+
+  justify-content: center;
+
+  line-height: 1.1;
+
+  opacity: 1;
+
+  transition:
+    opacity 0.2s ease,
+    transform 0.3s ease;
+}
+
+
+.logo-text strong {
+  color: #1e40af;
+
+  font-size: 20px;
+  font-weight: 800;
+
+  letter-spacing: 1px;
+}
+
+
+.logo-text span {
+  margin-top: 5px;
+
+  color: #94a3b8;
+
+  font-size: 9px;
+  font-weight: 700;
+
+  letter-spacing: 1.5px;
+}
+
+
+/* =========================================================
+   SIDEBAR NAV
+========================================================= */
+
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+
+  gap: 6px;
+
+  padding: 24px 14px;
+
+  transition:
+    padding 0.35s ease;
+}
+
+
+/* =========================================================
+   NAV ITEM
+========================================================= */
+
+.nav-item {
+  position: relative;
+
+  min-height: 48px;
+
+  display: flex;
+  align-items: center;
+
+  gap: 13px;
+
+  padding: 0 15px;
+
+  border-radius: 10px;
+
+  text-decoration: none;
+
+  color: #64748b;
+
+  font-size: 14px;
+  font-weight: 600;
+
+  overflow: hidden;
+
+  transition:
+    background 0.22s ease,
+    color 0.22s ease,
+    transform 0.22s ease,
+    padding 0.35s ease,
+    gap 0.35s ease;
+}
+
+
+.nav-item:hover {
+  background: #f1f5ff;
+
+  color: #2563eb;
+
+  transform: translateX(2px);
+}
+
+
+.nav-item.active {
+  background:
+    linear-gradient(
+      135deg,
+      #eff6ff,
+      #e8efff
+    );
+
+  color: #2563eb;
+
+  box-shadow:
+    0 4px 12px rgba(37, 99, 235, 0.08);
+}
+
+
+.nav-item.active::before {
+  content: "";
+
+  position: absolute;
+
+  left: 0;
+
+  top: 9px;
+  bottom: 9px;
+
+  width: 3px;
+
+  border-radius:
+    0 4px 4px 0;
+
+  background: #2563eb;
+}
+
+
+/* =========================================================
+   NAV ICON
+========================================================= */
+
+.nav-icon {
+  width: 24px;
+  min-width: 24px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  line-height: 1;
+
+  transition:
+    transform 0.25s ease;
+}
+
+
+.nav-item:hover .nav-icon {
+  transform: scale(1.08);
+}
+
+
+/* =========================================================
+   NAV LABEL
+========================================================= */
+
+.nav-label {
+  white-space: nowrap;
+
+  opacity: 1;
+
+  transform: translateX(0);
+
+  transition:
+    opacity 0.2s ease,
+    transform 0.3s ease;
+}
+
+
+/* =========================================================
+   SIDEBAR BOTTOM
+========================================================= */
+
+.sidebar-bottom {
+  margin-top: auto;
+
+  padding: 14px;
+
+  border-top: 1px solid #eef2f7;
+
+  transition:
+    padding 0.35s ease;
+}
+
+
+/* =========================================================
+   MAIN AREA
+========================================================= */
+
+.main-area {
+  width: calc(100% - 250px);
+
+  min-height: 100vh;
+
+  margin-left: 250px;
+
+  display: flex;
+  flex-direction: column;
+
+  min-width: 0;
+
+  transition:
+    width 0.38s cubic-bezier(0.4, 0, 0.2, 1),
+    margin-left 0.38s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+
+/* =========================================================
+   TOP NAVBAR
+========================================================= */
+
+.top-navbar {
+  position: sticky;
+
+  top: 0;
+
+  width: 100%;
+  height: 70px;
+
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 20px;
+
+  padding: 0 30px;
+
+  background:
+    rgba(255, 255, 255, 0.88);
+
+  border-bottom: 1px solid #e5e7eb;
+
+  backdrop-filter: blur(14px);
+
+  box-shadow:
+    0 2px 15px rgba(15, 23, 42, 0.035);
+
+  z-index: 100;
+}
+
+
+/* =========================================================
+   NAVBAR LEFT
+========================================================= */
+
+.navbar-left {
+  min-width: 0;
+
+  display: flex;
+  align-items: center;
+
+  gap: 14px;
+}
+
+
+/* =========================================================
+   ⭐ SIDEBAR TOGGLE ⭐
+========================================================= */
+
+.sidebar-toggle {
+  width: 40px;
+  height: 40px;
+
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid #e2e8f0;
+
+  border-radius: 11px;
+
+  background: #ffffff;
+
+  color: #475569;
+
+  cursor: pointer;
+
+  outline: none;
+
+  box-shadow:
+    0 3px 10px rgba(15, 23, 42, 0.06);
+
+  transition:
+    transform 0.25s ease,
+    background 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+
+.sidebar-toggle:hover {
+  background:
+    linear-gradient(
+      135deg,
+      #eff6ff,
+      #eef2ff
+    );
+
+  color: #2563eb;
+
+  border-color: #bfdbfe;
+
+  transform:
+    translateY(-2px)
+    scale(1.03);
+
+  box-shadow:
+    0 7px 18px rgba(37, 99, 235, 0.14);
+}
+
+
+.sidebar-toggle:active {
+  transform: scale(0.92);
+}
+
+
+/* =========================================================
+   PAGE TITLE
+========================================================= */
+
+.page-title {
+  color: #111827;
+
+  font-size: 18px;
+  font-weight: 750;
+
+  letter-spacing: -0.2px;
+
+  white-space: nowrap;
+}
+
+
+/* =========================================================
+   NAVBAR RIGHT
+========================================================= */
+
+.navbar-right {
+  display: flex;
+  align-items: center;
+
+  gap: 18px;
+}
+
+
+/* =========================================================
+   NOTIFICATION
+========================================================= */
+
+.notification-btn {
+  width: 40px;
+  height: 40px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid #e5e7eb;
+
+  border-radius: 10px;
+
+  background: #ffffff;
+
+  color: #475569;
+
+  cursor: pointer;
+
+  transition:
+    all 0.2s ease;
+}
+
+
+.notification-btn:hover {
+  background: #f8fafc;
+
+  border-color: #cbd5e1;
+
+  color: #2563eb;
+
+  transform: translateY(-1px);
+}
+
+
+/* =========================================================
+   ADMIN
+========================================================= */
+
+.admin-profile {
+  display: flex;
+  align-items: center;
+
+  gap: 10px;
+}
+
+
+.admin-avatar {
+  width: 38px;
+  height: 38px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+
+  background:
+    linear-gradient(
+      135deg,
+      #2563eb,
+      #4f46e5
+    );
+
+  color: #ffffff;
+
+  font-size: 14px;
+  font-weight: 800;
+
+  box-shadow:
+    0 5px 15px rgba(37, 99, 235, 0.22);
+}
+
+
+.admin-info {
+  display: flex;
+  flex-direction: column;
+
+  line-height: 1.2;
+}
+
+
+.admin-info strong {
+  color: #1f2937;
+
+  font-size: 13px;
+  font-weight: 700;
+}
+
+
+.admin-info span {
+  margin-top: 3px;
+
+  color: #94a3b8;
+
+  font-size: 10px;
+  font-weight: 500;
+}
+
+
+/* =========================================================
+   LOGOUT
+========================================================= */
+
+.logout-btn {
+  margin-left: 8px;
+
+  min-height: 36px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 6px;
+
+  padding: 8px 13px;
+
+  border: 1px solid #fee2e2;
+
+  border-radius: 8px;
+
+  background: #fff7f7;
+
+  color: #dc2626;
+
+  font-size: 12px;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition:
+    all 0.2s ease;
+}
+
+
+.logout-btn:hover {
+  background: #dc2626;
+
+  color: #ffffff;
+
+  border-color: #dc2626;
+}
+
+
+/* =========================================================
+   PAGE CONTENT
+========================================================= */
+
+.page-content {
+  flex: 1;
+
+  width: 100%;
+  min-width: 0;
+
+  margin: 0;
+  padding: 0;
+
+  box-sizing: border-box;
+}
+
+
+/* =========================================================
+   ⭐ COLLAPSED SIDEBAR ⭐
+========================================================= */
+
+.app-layout.sidebar-collapsed .sidebar {
+  width: 78px;
+}
+
+
+.app-layout.sidebar-collapsed .main-area {
+  width: calc(100% - 78px);
+
+  margin-left: 78px;
+}
+
+
+/* LOGO */
+
+.app-layout.sidebar-collapsed .sidebar-logo {
+  justify-content: center;
+
+  padding-left: 0;
+  padding-right: 0;
+
+  gap: 0;
+}
+
+
+.app-layout.sidebar-collapsed .logo-text {
+  width: 0;
+
+  opacity: 0;
+
+  transform: translateX(-10px);
+
+  overflow: hidden;
+}
+
+
+/* NAV */
+
+.app-layout.sidebar-collapsed .sidebar-nav {
+  padding-left: 10px;
+  padding-right: 10px;
+}
+
+
+.app-layout.sidebar-collapsed .nav-item {
+  justify-content: center;
+
+  gap: 0;
+
+  padding-left: 0;
+  padding-right: 0;
+}
+
+
+.app-layout.sidebar-collapsed .nav-label {
+  width: 0;
+
+  opacity: 0;
+
+  transform: translateX(-10px);
+
+  overflow: hidden;
+}
+
+
+.app-layout.sidebar-collapsed .sidebar-bottom {
+  padding-left: 10px;
+  padding-right: 10px;
+}
+
+
+/* =========================================================
+   COLLAPSED TOOLTIP
+========================================================= */
+
+.app-layout.sidebar-collapsed .nav-item:hover {
+  overflow: visible;
+}
+
+
+.app-layout.sidebar-collapsed .nav-item:hover::after {
+  content: attr(title);
+
+  position: absolute;
+
+  left: 62px;
+
+  top: 50%;
+
+  transform:
+    translateY(-50%)
+    translateX(-5px);
+
+  padding: 7px 11px;
+
+  border-radius: 7px;
+
+  background: #111827;
+
+  color: #ffffff;
+
+  font-size: 12px;
+  font-weight: 600;
+
+  white-space: nowrap;
+
+  z-index: 3000;
+
+  pointer-events: none;
+
+  opacity: 0;
+
+  animation:
+    tooltipShow 0.2s ease forwards;
+}
+
+
+@keyframes tooltipShow {
+
+  to {
+    opacity: 1;
+
+    transform:
+      translateY(-50%)
+      translateX(0);
+  }
+
+}
+
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width: 900px) {
+
+  .sidebar {
+    width: 220px;
+  }
+
+  .main-area {
+    width: calc(100% - 220px);
+
+    margin-left: 220px;
+  }
+
+  .top-navbar {
+    padding: 0 20px;
+  }
+
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 650px) {
+
+  .sidebar {
+    width: 220px;
+
+    transform: translateX(0);
+
+    transition:
+      transform 0.35s ease;
+  }
+
+
+  .main-area {
+    width: 100%;
+
+    margin-left: 0;
+  }
+
+
+  /* mobile collapsed */
+
+  .app-layout.sidebar-collapsed .sidebar {
+    width: 220px;
+
+    transform:
+      translateX(-100%);
+  }
+
+
+  .app-layout.sidebar-collapsed .main-area {
+    width: 100%;
+
+    margin-left: 0;
+  }
+
+
+  .top-navbar {
+    height: 64px;
+
+    padding: 0 15px;
+  }
+
+
+  .sidebar-toggle {
+    width: 38px;
+    height: 38px;
+  }
+
+
+  .page-title {
+    font-size: 15px;
+  }
+
+
+  .admin-info {
+    display: none;
+  }
+
+
+  .navbar-right {
+    gap: 8px;
+  }
+
+
+  .logout-btn span {
+    display: none;
+  }
+
+
+  .logout-btn {
+    width: 38px;
+    height: 38px;
+
+    margin-left: 0;
+
+    padding: 0;
+  }
+
+}
+/* =========================================================
+   SIDEBAR COLLAPSE / EXPAND
+========================================================= */
+
+/* Sidebar normal */
+.sidebar {
+  width: 250px !important;
+  min-width: 250px !important;
+  max-width: 250px !important;
+
+  left: 0 !important;
+  margin: 0 !important;
+
+  transition:
+    width 0.35s ease,
+    min-width 0.35s ease,
+    max-width 0.35s ease;
+}
+
+
+/* COLLAPSED */
+.app-layout.sidebar-collapsed .sidebar {
+  width: 76px !important;
+  min-width: 76px !important;
+  max-width: 76px !important;
+}
+
+
+/* Main area normal */
+.main-area {
+  width: calc(100% - 250px) !important;
+
+  min-width: 0 !important;
+
+  margin-left: 250px !important;
+  margin-right: 0 !important;
+
+  padding: 0 !important;
+
+  box-sizing: border-box !important;
+
+  transition:
+    width 0.35s ease,
+    margin-left 0.35s ease;
+}
+
+
+/* COLLAPSED */
+.app-layout.sidebar-collapsed .main-area {
+  width: calc(100% - 76px) !important;
+
+  margin-left: 76px !important;
+}
+
+
+/* =========================================================
+   COLLAPSED SIDEBAR
+========================================================= */
+
+.app-layout.sidebar-collapsed .sidebar {
+  width: 76px;
+  min-width: 76px;
+}
+
+
+/* Main page becomes wider */
+.app-layout.sidebar-collapsed .main-area {
+  width: calc(100% - 76px);
+  margin-left: 76px;
+}
+
+
+/* =========================================================
+   LOGO
+========================================================= */
+
+.app-layout.sidebar-collapsed .sidebar-logo {
+  justify-content: center;
+  padding: 0;
+}
+
+
+.app-layout.sidebar-collapsed .logo-text {
+  width: 0;
+  opacity: 0;
+  overflow: hidden;
+
+  transform: translateX(-10px);
+
+  transition:
+    width 0.25s ease,
+    opacity 0.2s ease,
+    transform 0.25s ease;
+}
+
+
+/* =========================================================
+   NAVIGATION
+========================================================= */
+
+.app-layout.sidebar-collapsed .sidebar-nav {
+  padding-left: 10px;
+  padding-right: 10px;
+}
+
+
+.app-layout.sidebar-collapsed .nav-item {
+  justify-content: center;
+
+  padding-left: 0;
+  padding-right: 0;
+
+  gap: 0;
+}
+
+
+.app-layout.sidebar-collapsed .nav-label {
+  width: 0;
+
+  opacity: 0;
+
+  overflow: hidden;
+
+  white-space: nowrap;
+
+  transform: translateX(-10px);
+
+  transition:
+    width 0.25s ease,
+    opacity 0.2s ease,
+    transform 0.25s ease;
+}
+
+
+.app-layout.sidebar-collapsed .nav-icon {
+  margin: 0;
+}
+
+
+/* =========================================================
+   SETTINGS
+========================================================= */
+
+.app-layout.sidebar-collapsed .sidebar-bottom {
+  padding-left: 10px;
+  padding-right: 10px;
+}
+
+
+/* =========================================================
+   TOGGLE BUTTON
+========================================================= */
+
+.sidebar-toggle {
+  width: 42px;
+  height: 42px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  border: 1px solid #e5e7eb;
+  border-radius: 11px;
+
+  background: rgba(255, 255, 255, 0.9);
+
+  color: #475569;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+
+.sidebar-toggle:hover {
+  background: #eff6ff;
+
+  color: #2563eb;
+
+  border-color: #bfdbfe;
+
+  transform: translateY(-1px);
+
+  box-shadow:
+    0 5px 15px rgba(37, 99, 235, 0.12);
+}
+
+
+.sidebar-toggle:active {
+  transform: scale(0.94);
+}
+
+
+/* =========================================================
+   NAVBAR LEFT
+========================================================= */
+
+.navbar-left {
+  display: flex;
+
+  align-items: center;
+
+  gap: 14px;
+
+  min-width: 0;
+}
