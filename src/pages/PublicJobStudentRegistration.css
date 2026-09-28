@@ -1,0 +1,703 @@
+.public-job-registration-page {
+  width: 100%;
+  min-height: 100vh;
+  box-sizing: border-box;
+  padding: 40px 20px 70px;
+  background:
+    radial-gradient(
+      circle at 10% 10%,
+      rgba(99, 102, 241, 0.12),
+      transparent 30%
+    ),
+    radial-gradient(
+      circle at 90% 20%,
+      rgba(168, 85, 247, 0.1),
+      transparent 30%
+    ),
+    #f6f7fb;
+  font-family:
+    Inter,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Arial,
+    sans-serif;
+}
+
+.public-job-registration-container {
+  width: 100%;
+  max-width: 1050px;
+  margin: 0 auto;
+}
+
+/* =========================
+   HEADER
+========================= */
+
+.public-job-registration-header {
+  margin-bottom: 25px;
+  padding: 30px;
+  border-radius: 18px;
+  background: white;
+  border: 1px solid #e7e9f1;
+  box-shadow:
+    0 10px 30px rgba(36, 39, 66, 0.06);
+}
+
+.public-job-registration-header h1 {
+  margin: 0 0 7px;
+  color: #252a3a;
+  font-size: 28px;
+  font-weight: 750;
+}
+
+.public-job-registration-header p {
+  margin: 0;
+  color: #858da0;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* =========================
+   SECTION
+========================= */
+
+.public-job-section {
+  margin-bottom: 22px;
+  padding: 26px;
+  border: 1px solid #e5e8f0;
+  border-radius: 17px;
+  background: white;
+  box-shadow:
+    0 7px 24px rgba(36, 39, 66, 0.045);
+}
+
+.public-job-section-title {
+  margin-bottom: 20px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #eceef4;
+  color: #30364a;
+  font-size: 15px;
+  font-weight: 750;
+}
+
+/* =========================
+   FORM GRID
+========================= */
+
+.public-job-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 17px 18px;
+}
+
+.public-job-field {
+  min-width: 0;
+}
+
+.public-job-field.full {
+  grid-column: 1 / -1;
+}
+
+.public-job-field label {
+  display: block;
+  margin-bottom: 7px;
+  color: #454c60;
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.public-job-field label span {
+  color: #e05252;
+}
+
+.public-job-field input,
+.public-job-field select,
+.public-job-field textarea {
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid #dfe3ec;
+  border-radius: 10px;
+  outline: none;
+  background: #fff;
+  color: #303749;
+  font-family: inherit;
+  font-size: 12px;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.public-job-field input,
+.public-job-field select {
+  height: 42px;
+  padding: 0 12px;
+}
+
+.public-job-field textarea {
+  min-height: 90px;
+  padding: 11px 12px;
+  resize: vertical;
+  line-height: 1.55;
+}
+
+.public-job-field input:focus,
+.public-job-field select:focus,
+.public-job-field textarea:focus {
+  border-color: #6366f1;
+  box-shadow:
+    0 0 0 3px rgba(99, 102, 241, 0.1);
+}
+
+.public-job-field input::placeholder,
+.public-job-field textarea::placeholder {
+  color: #b0b6c4;
+}
+
+/* =========================
+   PHOTO UPLOAD
+========================= */
+
+.public-job-photo-upload {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  min-height: 135px;
+  padding: 16px;
+  box-sizing: border-box;
+  border: 1px dashed #d6dbea;
+  border-radius: 14px;
+  background:
+    linear-gradient(
+      135deg,
+      #fafbff,
+      #f7f8fc
+    );
+}
+
+.public-job-photo-preview {
+  width: 105px;
+  height: 105px;
+  flex-shrink: 0;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #e1e5ee;
+  border-radius: 14px;
+  background:
+    linear-gradient(
+      135deg,
+      #eef2ff,
+      #f5f3ff
+    );
+  color: #929aae;
+  font-size: 11px;
+  font-weight: 650;
+}
+
+.public-job-photo-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.public-job-photo-content {
+  min-width: 0;
+}
+
+.public-job-photo-title {
+  margin-bottom: 5px;
+  color: #30394b;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.public-job-photo-content p {
+  margin: 0 0 12px;
+  color: #8a93a5;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.public-job-photo-actions {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-wrap: wrap;
+}
+
+/* Choose Photo */
+
+.public-job-upload-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 35px;
+  padding: 0 15px;
+  box-sizing: border-box;
+  border-radius: 9px;
+  background:
+    linear-gradient(
+      135deg,
+      #4f46e5,
+      #6366f1
+    );
+  color: white;
+  font-size: 11px;
+  font-weight: 650;
+  cursor: pointer;
+  box-shadow:
+    0 5px 13px rgba(79, 70, 229, 0.18);
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.public-job-upload-button:hover {
+  transform: translateY(-1px);
+  box-shadow:
+    0 7px 17px rgba(79, 70, 229, 0.25);
+}
+
+/* Edit Photo */
+
+.public-job-edit-photo-button {
+  min-height: 35px;
+  padding: 0 13px;
+  border: 1px solid #d7d9f7;
+  border-radius: 9px;
+  background: #f7f7ff;
+  color: #5757c9;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 650;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.public-job-edit-photo-button:hover {
+  transform: translateY(-1px);
+  background: #eeeeff;
+  border-color: #bfc1ef;
+}
+
+/* Remove Photo */
+
+.public-job-remove-photo-button {
+  min-height: 35px;
+  padding: 0 13px;
+  border: 1px solid #f0caca;
+  border-radius: 9px;
+  background: #fff7f7;
+  color: #dc4b4b;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.public-job-remove-photo-button:hover {
+  transform: translateY(-1px);
+  background: #fff0f0;
+  border-color: #e8aaaa;
+}
+
+/* =========================
+   SUBMIT
+========================= */
+
+.public-job-submit-area {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 4px;
+}
+
+.public-job-submit-button {
+  min-width: 190px;
+  min-height: 45px;
+  padding: 0 25px;
+  border: none;
+  border-radius: 11px;
+  background:
+    linear-gradient(
+      135deg,
+      #4f46e5,
+      #6366f1
+    );
+  color: white;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow:
+    0 8px 18px rgba(79, 70, 229, 0.2);
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    opacity 0.2s ease;
+}
+
+.public-job-submit-button:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow:
+    0 11px 23px rgba(79, 70, 229, 0.27);
+}
+
+.public-job-submit-button:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+/* =========================
+   SUCCESS
+========================= */
+
+.public-job-success {
+  width: 100%;
+  max-width: 560px;
+  margin: 100px auto;
+  padding: 45px 35px;
+  box-sizing: border-box;
+  text-align: center;
+  border: 1px solid #e5e8f0;
+  border-radius: 20px;
+  background: white;
+  box-shadow:
+    0 15px 40px rgba(36, 39, 66, 0.08);
+}
+
+.public-job-success-icon {
+  width: 55px;
+  height: 55px;
+  margin: 0 auto 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #eefbf3;
+  color: #27a85b;
+  font-size: 27px;
+  font-weight: 800;
+}
+
+.public-job-success h1 {
+  margin: 0 0 10px;
+  color: #292f40;
+  font-size: 24px;
+}
+
+.public-job-success p {
+  margin: 5px 0;
+  color: #7e8799;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* =========================
+   FOCUS
+========================= */
+
+.public-job-upload-button:focus-visible,
+.public-job-edit-photo-button:focus-visible,
+.public-job-remove-photo-button:focus-visible,
+.public-job-submit-button:focus-visible {
+  outline: 3px solid rgba(99, 102, 241, 0.22);
+  outline-offset: 2px;
+}
+
+/* =========================
+   TABLET
+========================= */
+
+@media (max-width: 700px) {
+  .public-job-registration-page {
+    padding: 25px 14px 50px;
+  }
+
+  .public-job-registration-header {
+    padding: 23px;
+  }
+
+  .public-job-registration-header h1 {
+    font-size: 23px;
+  }
+
+  .public-job-section {
+    padding: 20px;
+  }
+
+  .public-job-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .public-job-field.full {
+    grid-column: auto;
+  }
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 480px) {
+  .public-job-registration-page {
+    padding: 15px 10px 40px;
+  }
+
+  .public-job-registration-header {
+    padding: 20px 17px;
+    border-radius: 14px;
+  }
+
+  .public-job-registration-header h1 {
+    font-size: 21px;
+  }
+
+  .public-job-section {
+    padding: 17px;
+    border-radius: 14px;
+  }
+
+  .public-job-photo-upload {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .public-job-photo-preview {
+    width: 110px;
+    height: 110px;
+  }
+
+  .public-job-photo-actions {
+    width: 100%;
+  }
+
+  .public-job-upload-button,
+  .public-job-edit-photo-button,
+  .public-job-remove-photo-button {
+    flex: 1;
+  }
+
+  .public-job-submit-area {
+    width: 100%;
+  }
+
+  .public-job-submit-button {
+    width: 100%;
+  }
+}
+
+/* =========================================================
+   REPEATABLE FORM SECTIONS
+   Education / Work / Certificate / Family
+   ========================================================= */
+
+.public-job-repeat-card {
+  position: relative;
+  padding: 22px;
+  margin-bottom: 18px;
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  background: #f9fafb;
+}
+
+.public-job-repeat-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.public-job-repeat-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: #1f2937;
+}
+
+.public-job-remove-button {
+  border: none;
+  background: #fee2e2;
+  color: #dc2626;
+  padding: 8px 13px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.public-job-remove-button:hover {
+  background: #fecaca;
+}
+
+.public-job-add-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 4px;
+  padding: 10px 18px;
+  border: 1px solid #6366f1;
+  border-radius: 9px;
+  background: #ffffff;
+  color: #4f46e5;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.public-job-add-button:hover {
+  background: #eef2ff;
+}
+
+.public-job-add-button:active {
+  transform: translateY(1px);
+}
+
+/* Mobile */
+@media (max-width: 650px) {
+  .public-job-repeat-card {
+    padding: 16px;
+    border-radius: 12px;
+  }
+
+  .public-job-repeat-header {
+    align-items: flex-start;
+  }
+
+  .public-job-repeat-title {
+    font-size: 15px;
+  }
+
+  .public-job-remove-button {
+    padding: 7px 10px;
+    font-size: 12px;
+  }
+
+  .public-job-add-button {
+    width: 100%;
+  }
+}
+/* =========================================================
+   JOB REGISTRATION HEADER
+   ========================================================= */
+
+.public-job-registration-header {
+  width: 100%;
+  min-height: 105px;
+
+  display: flex;
+  align-items: center;
+
+  background: #ffffff;
+
+  border-radius: 18px;
+
+  padding: 18px 28px 18px 18px;
+
+  box-sizing: border-box;
+
+  margin-bottom: 24px;
+
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.06);
+}
+
+
+/* =========================================================
+   LOGO
+   ========================================================= */
+
+.public-registration-logo {
+  flex: 0 0 auto;
+
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+
+  margin-right: 14px;
+}
+
+.public-registration-logo img {
+  display: block;
+
+  width: 150px;
+  height: 68px;
+
+  object-fit: contain;
+}
+
+
+/* =========================================================
+   HEADER TEXT
+   ========================================================= */
+
+.public-registration-header-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  margin: 0;
+  padding: 0;
+}
+
+.public-registration-header-content h1 {
+  margin: 0;
+
+  font-size: 30px;
+  font-weight: 700;
+
+  line-height: 1.2;
+}
+
+.public-registration-header-content p {
+  margin: 6px 0 0;
+
+  font-size: 14px;
+  line-height: 1.4;
+
+  opacity: 0.7;
+}
+.public-job-education-row {
+  display: grid;
+  grid-template-columns:
+    0.7fr
+    1.2fr
+    1.3fr
+    1.5fr
+    1.5fr;
+  gap: 16px;
+  align-items: end;
+}
+
+.education-school-name {
+  min-width: 0;
+}
+
+.education-school-name label {
+  display: block;
+  font-weight: 600;
+}
+
+@media (max-width: 1100px) {
+  .public-job-education-row {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 700px) {
+  .public-job-education-row {
+    grid-template-columns: 1fr;
+  }
+}

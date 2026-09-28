@@ -1,19 +1,94 @@
 import { useParams, useNavigate } from "react-router-dom";
+import { useEffect, useState } from "react";
 import "./StudentDetail.css";
+import { doc, getDoc } from "firebase/firestore";
+import { db } from "../firebase/firebase";
+
+/* Format date as Japanese Year + Month */
+const formatJapaneseMonth = (date) => {
+  if (!date) return "-";
+
+  const d = new Date(date);
+
+  if (isNaN(d.getTime())) return date;
+
+  const year = d.getFullYear();
+  const month = String(d.getMonth() + 1).padStart(2, "0");
+
+  return `${year}年${month}月`;
+};
 
 function StudentDetail() {
   const { id } = useParams();
   const navigate = useNavigate();
 
-  const students = JSON.parse(
-    localStorage.getItem("students") || "[]"
-  );
+  const [student, setStudent] = useState(undefined);
+  const [loading, setLoading] = useState(true);
 
-  const student = students.find(
-    (s) => String(s.id) === String(id)
-  );
+  /* =========================================================
+     LOAD STUDENT FROM FIREBASE
+  ========================================================= */
 
-  if (!student) {
+  useEffect(() => {
+    const loadStudent = async () => {
+      try {
+        setLoading(true);
+
+        const studentRef = doc(
+          db,
+          "jobStudents",
+          String(id)
+        );
+
+        const studentSnap = await getDoc(studentRef);
+
+        if (!studentSnap.exists()) {
+          console.log("Student not found in Firebase.");
+
+          setStudent(null);
+          return;
+        }
+
+        setStudent({
+          id: studentSnap.id,
+          ...studentSnap.data(),
+        });
+
+        console.log(
+          "Student loaded from Firebase successfully."
+        );
+      } catch (error) {
+        console.error(
+          "Failed to load student from Firebase:",
+          error
+        );
+
+        setStudent(null);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    loadStudent();
+  }, [id]);
+
+  /* =========================================================
+     LOADING
+  ========================================================= */
+
+  if (loading) {
+    return (
+      <div className="student-loading">
+        Loading student information...
+      </div>
+    );
+  }
+
+  /* =========================================================
+     STUDENT NOT FOUND
+  ========================================================= */
+
+  if (student === null) {
     return (
       <div className="student-not-found">
         <div className="not-found-card">
@@ -38,7 +113,22 @@ function StudentDetail() {
   const workHistory = student.workHistory || [];
   const certificates = student.certificates || [];
   const family = student.family || [];
+  const latestEducation =
+  education.length > 0
+    ? education[education.length - 1]
+    : null;
 
+const educationStatusMap = {
+  "Graduated / Completed": "卒業",
+  "Dropped Out / Withdrawn": "中退",
+  "Currently Studying": "在学中",
+};
+
+const educationStatus =
+  latestEducation?.status
+    ? educationStatusMap[latestEducation.status] ||
+      latestEducation.status
+    : "";
   /* =========================================================
      ACTIONS
   ========================================================= */
@@ -48,12 +138,8 @@ function StudentDetail() {
   };
 
   const handleEdit = () => {
-  navigate("/students", {
-  state: {
-    editStudentId: student.id,
-  },
-});
-  };
+  navigate(`/students/edit/${student.id}`);
+};
 
   const handlePrint = () => {
     window.print();
@@ -66,10 +152,10 @@ function StudentDetail() {
   const formatDate = (date) => {
     if (!date) return "-";
 
-    const parts = date.split("-");
+    const parts = String(date).split("-");
 
     if (parts.length === 3) {
-      return `${parts[0]}/${parts[1]}/${parts[2]}`;
+      return `${parts[0]}年${parts[1]}月${parts[2]}日`;
     }
 
     return date;
@@ -121,7 +207,7 @@ function StudentDetail() {
     }
 
     if (year && month) {
-      return `${year}/${String(month).padStart(2, "0")}`;
+      return `${year}年${String(month).padStart(2, "0")}月`;
     }
 
     return year || month || "-";
@@ -133,7 +219,7 @@ function StudentDetail() {
     }
 
     if (year && month) {
-      return `${year}/${String(month).padStart(2, "0")}`;
+      return `${year}年${String(month).padStart(2, "0")}月`;
     }
 
     return year || month || "現在";
@@ -147,7 +233,7 @@ function StudentDetail() {
     if (!year) return "-";
 
     if (month) {
-      return `${year}/${String(month).padStart(2, "0")}`;
+      return `${year}年${String(month).padStart(2, "0")}月`;
     }
 
     return year;
@@ -195,6 +281,7 @@ function StudentDetail() {
               aria-hidden="true"
             >
               <path d="M12 20h9" />
+
               <path
                 d="
                   M16.5 3.5
@@ -249,11 +336,19 @@ function StudentDetail() {
 
 
       {/* =====================================================
+          RESUME TITLE
+      ===================================================== */}
+
+      <div className="resume-title">
+        <h1>履歴書</h1>
+      </div>
+
+
+      {/* =====================================================
           MAIN DETAIL CARD
       ===================================================== */}
 
       <div className="resume">
-
 
         {/* ===================================================
             BASIC INFORMATION
@@ -336,7 +431,9 @@ function StudentDetail() {
                 <th>名前</th>
 
                 <td colSpan="7">
-                  {student.name || "-"}
+                  {student.name
+                    ? student.name.toUpperCase()
+                    : "-"}
                 </td>
 
               </tr>
@@ -350,12 +447,12 @@ function StudentDetail() {
 
                 <th>生年月日</th>
 
-                <td>
-                  {formatDate(
-                    student.dateOfBirth ||
-                    student.birthday
-                  )}
-                </td>
+<td className="birthday-value">
+  {formatDate(
+    student.dateOfBirth ||
+    student.birthday
+  )}
+</td>
 
                 <th>年齢</th>
 
@@ -393,21 +490,19 @@ function StudentDetail() {
                   {student.birthPlace || "-"}
                 </td>
 
-                <th>視力</th>
+               <th>視力</th>
 
-                <td className="vision-cell">
+<td className="vision-cell">
+  <div className="vision-item">
+    <span>右：</span>
+    <span>{student.visionRight || "-"}</span>
+  </div>
 
-                  <div>
-                    右：
-                    {student.visionRight || "-"}
-                  </div>
-
-                  <div>
-                    左：
-                    {student.visionLeft || "-"}
-                  </div>
-
-                </td>
+  <div className="vision-item">
+    <span>左：</span>
+    <span>{student.visionLeft || "-"}</span>
+  </div>
+</td>
 
                 <th>身長</th>
 
@@ -428,42 +523,38 @@ function StudentDetail() {
               </tr>
 
 
-              {/* =================================================
-                  ROW 5
-              ================================================= */}
+              {/* ================================================= 
+    ROW 5 
+================================================= */}
 
-              <tr>
+<tr>
 
-                <th>最終学歴</th>
+  <th>最終学歴</th>
+<td>
+  {student.finalEducation || "-"}
+</td>
 
-                <td>
-                  {student.finalEducation ||
-                    student.highestEducation ||
-                    "-"}
-                </td>
+  <th>喫煙</th>
 
-                <th>喫煙</th>
+  <td>
+    {student.smoking || "-"}
+  </td>
 
-                <td>
-                  {student.smoking || "-"}
-                </td>
+  <th>飲酒</th>
 
-                <th>飲酒</th>
+  <td>
+    {student.drinking || "-"}
+  </td>
 
-                <td>
-                  {student.drinking || "-"}
-                </td>
+  <th>血液型</th>
 
-                <th>血液型</th>
+  <td>
+    {student.bloodType
+      ? `${student.bloodType} 型`
+      : "-"}
+  </td>
 
-                <td>
-                  {student.bloodType
-                    ? `${student.bloodType} 型`
-                    : "-"}
-                </td>
-
-              </tr>
-
+</tr>
 
               {/* =================================================
                   ROW 6
@@ -494,62 +585,142 @@ function StudentDetail() {
               </tr>
 
 
-              {/* =================================================
-                  ROW 7
-              ================================================= */}
+             {/* =================================================
+    ROW 7
+================================================= */}
 
-              <tr>
+<tr>
 
-                <th>性格</th>
+  <th>性格</th>
 
-                <td colSpan="5">
-                  {student.personality || "-"}
-                </td>
+  <td colSpan="5">
+    {student.personality || "-"}
+  </td>
 
-                <th>既婚状況</th>
+  <th>既婚状況</th>
 
-                <td>
-                  {student.maritalStatus || "-"}
-                </td>
+  <td>
+    {student.maritalStatus || "-"}
+  </td>
 
-                <td
-                  className="bottom-right-value"
-                  rowSpan="2"
-                >
-                  {student.visitedJapan || "-"}
-                </td>
+  {/* 訪日経験 */}
+  <td
+    className="bottom-right-value yes-no-value"
+    rowSpan="3"
+  >
+  <div className="yes-no-options">
 
-                <td
-                  className="bottom-right-value"
-                  rowSpan="2"
-                >
-                  {student.applicationHistory || "-"}
-                </td>
+  <div className="yes-no-option">
+    <span>無</span>
 
-              </tr>
+    <input
+      type="checkbox"
+      checked={
+        student.visitedJapan === "No" ||
+        student.visitedJapan === "無"
+      }
+      readOnly
+    />
+  </div>
 
+  <span className="yes-no-colon">:</span>
 
-              {/* =================================================
-                  ROW 8
-              ================================================= */}
+  <div className="yes-no-option">
+    <span>有</span>
 
-              <tr>
+    <input
+      type="checkbox"
+      checked={
+        student.visitedJapan === "Yes" ||
+        student.visitedJapan === "有"
+      }
+      readOnly
+    />
+  </div>
 
-                <th>趣味</th>
+</div>
+  </td>
 
-                <td colSpan="5">
-                  {student.hobby || "-"}
-                </td>
+  {/* 申請歴 */}
+  <td
+    className="bottom-right-value yes-no-value"
+    rowSpan="3"
+  >
+   <div className="yes-no-options">
 
-                <th>日本語資格</th>
+  <div className="yes-no-option">
+    <span>無</span>
 
-                <td className="japanese-level-cell">
-                  {student.jlptLevel ||
-                    student.level ||
-                    "-"}
-                </td>
+    <input
+      type="checkbox"
+      checked={
+        student.applicationHistory === "No" ||
+        student.applicationHistory === "無"
+      }
+      readOnly
+    />
+  </div>
 
-              </tr>
+  <span className="yes-no-colon">:</span>
+
+  <div className="yes-no-option">
+    <span>有</span>
+
+    <input
+      type="checkbox"
+      checked={
+        student.applicationHistory === "Yes" ||
+        student.applicationHistory === "有"
+      }
+      readOnly
+    />
+  </div>
+
+</div>
+  </td>
+
+</tr>
+
+             {/* =================================================
+    ROW 8
+================================================= */}
+
+<tr>
+
+  <th>趣味</th>
+
+  <td colSpan="5">
+    {student.hobby || "-"}
+  </td>
+
+  <th>日本語資格</th>
+
+  <td className="japanese-level-cell">
+    {student.jlptLevel ||
+      student.level ||
+      "-"}
+  </td>
+
+</tr>
+             {/* =================================================
+    ROW 9 - EMAIL / DRIVING LICENSE
+================================================= */}
+
+<tr>
+
+  <th>メール</th>
+
+  <td colSpan="5" className="profile-value">
+    {student.email || "-"}
+  </td>
+
+  <th>運転免許</th>
+
+  <td className="japanese-level-cell">
+    {student.drivingLicense || "-"}
+  </td>
+
+</tr>
 
             </tbody>
 
@@ -558,72 +729,130 @@ function StudentDetail() {
         </section>
 
 
-        {/* =====================================================
-            EDUCATION
-        ===================================================== */}
+       {/* =====================================================
+    EDUCATION
+===================================================== */}
 
-        <section className="resume-section">
+<section className="resume-section">
 
-          <h2>学歴</h2>
+  <h2>学歴</h2>
 
-          {education.length > 0 ? (
+  {education.length > 0 ? (
 
-            <div className="japanese-history-table">
+    <div className="japanese-history-table">
 
-              <div className="education-history-header">
+      <div className="education-history-header">
 
-                <div>入学年月</div>
-                <div>卒業年月</div>
-                <div>学校名</div>
-                <div>学科・専攻</div>
+        <div>入学年月</div>
+        <div>卒業年月</div>
+        <div>学校名</div>
+        <div>教育レベル</div>
 
-              </div>
+      </div>
 
+      {education.map((edu, index) => {
 
-              {education.map((edu, index) => (
+        const countryMap = {
+          "Myanmar / ミャンマー": "ミャンマー",
+          "Japan / 日本": "日本",
+          "Thailand / タイ": "タイ",
+          "China / 中国": "中国",
+          "South Korea / 韓国": "韓国",
+          "Vietnam / ベトナム": "ベトナム",
+          "Philippines / フィリピン": "フィリピン",
+          "Indonesia / インドネシア": "インドネシア",
+          "Nepal / ネパール": "ネパール",
+          "India / インド": "インド",
+          "Bangladesh / バングラデシュ": "バングラデシュ",
+          "Other": "その他",
+        };
 
-                <div
-                  className="education-history-row"
-                  key={index}
-                >
+        const ownershipMap = {
+          "Public / 公立": "公立",
+          "Private / 私立": "私立",
+        };
 
-                  <div>
-                    {formatYearMonth(
-                      edu.startYear,
-                      edu.startMonth
-                    )}
-                  </div>
+       const educationLevelMap = {
+      "小学校": "初等教育",
+     "中学校": "中等教育",
+     "高等学校": "高等教育",
+     "大学": "高等教育",
+    };
 
-                  <div>
-                    {formatEndYearMonth(
-                      edu.endYear,
-                      edu.endMonth
-                    )}
-                  </div>
+        const schoolNameDisplay = [
+          countryMap[edu.country] || edu.country,
+          ownershipMap[edu.schoolOwnership] ||
+            edu.schoolOwnership,
+          edu.city,
+          edu.educationLevel,
+        ]
+          .filter(Boolean)
+          .join("　");
 
-                  <div className="long-text">
-                    {edu.schoolName || "-"}
-                  </div>
+        const educationLevelDisplay =
+          educationLevelMap[edu.educationLevel] ||
+          edu.educationLevel ||
+          "-";
 
-                  <div className="long-text">
-                    {edu.department || "-"}
-                  </div>
+        const statusDisplay =
+          educationStatusMap[edu.status] ||
+          edu.status ||
+          "";
 
-                </div>
+        return (
+          <div
+            className="education-history-row"
+            key={index}
+          >
 
-              ))}
-
+            <div>
+              {formatYearMonth(
+                edu.startYear,
+                edu.startMonth
+              )}
             </div>
 
-          ) : (
-
-            <div className="empty-section">
-              学歴情報はありません。
+            <div>
+              {formatEndYearMonth(
+                edu.endYear,
+                edu.endMonth
+              )}
             </div>
 
-          )}
+            <div className="long-text">
+              {schoolNameDisplay ||
+                edu.schoolName ||
+                "-"}
+            </div>
 
-        </section>
+            <div className="long-text">
+              {educationLevelDisplay}
+
+              {statusDisplay && (
+                <>
+                  {" ［"}
+                  {statusDisplay}
+                  {"］"}
+                </>
+              )}
+            </div>
+
+          </div>
+        );
+      })}
+
+    </div>
+
+  ) : (
+
+    <div className="empty-section">
+      学歴情報はありません。
+    </div>
+
+  )}
+
+</section>
+        
 
 
         {/* =====================================================
@@ -715,7 +944,7 @@ function StudentDetail() {
           ) : (
 
             <div className="empty-section">
-              職歴情報はありません。
+              職歴情報はありません။
             </div>
 
           )}
@@ -768,7 +997,6 @@ function StudentDetail() {
                     </div>
 
                   </div>
-
                 )
               )}
 
@@ -777,7 +1005,7 @@ function StudentDetail() {
           ) : (
 
             <div className="empty-section">
-              資格・免許情報はありません။
+              資格・免許情報はありません。
             </div>
 
           )}
@@ -841,7 +1069,7 @@ function StudentDetail() {
           ) : (
 
             <div className="empty-section">
-              家族情報はありません。
+              家族情報はありません။
             </div>
 
           )}

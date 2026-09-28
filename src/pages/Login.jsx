@@ -1,7 +1,8 @@
 import { useState, useEffect } from "react";
 import "./Login.css";
 import { useNavigate } from "react-router-dom";
-
+import { signInWithEmailAndPassword } from "firebase/auth";
+import { auth } from "../firebase/firebase";
 
 function Login() {
   const [username, setUsername] = useState("");
@@ -9,6 +10,7 @@ function Login() {
   const [message, setMessage] = useState("");
   const [currentSlide, setCurrentSlide] = useState(0);
   const [showPassword, setShowPassword] = useState(false);
+
   const navigate = useNavigate();
 
   // ==========================================
@@ -42,8 +44,8 @@ function Login() {
 
   useEffect(() => {
     const timer = setInterval(() => {
-      setCurrentSlide((prev) =>
-        (prev + 1) % slides.length
+      setCurrentSlide(
+        (prev) => (prev + 1) % slides.length
       );
     }, 5000);
 
@@ -51,18 +53,45 @@ function Login() {
   }, [slides.length]);
 
   // ==========================================
-  // LOGIN
+  // LOGIN - FIREBASE AUTHENTICATION
   // ==========================================
 
-  const handleLogin = () => {
-    if (
-      username === "admin" &&
-      password === "12345"
-    ) {
+  const handleLogin = async () => {
+    if (!username.trim() || !password) {
+      setMessage("Please enter username and password.");
+      return;
+    }
+
+    try {
+      setMessage("");
+
+      await signInWithEmailAndPassword(
+        auth,
+        username.trim(),
+        password
+      );
+
       localStorage.setItem("login", "true");
+
       navigate("/dashboard");
-    } else {
-      setMessage("Username or Password is wrong");
+    } catch (error) {
+      console.error("Login error:", error);
+
+      if (
+        error.code === "auth/invalid-credential" ||
+        error.code === "auth/wrong-password" ||
+        error.code === "auth/user-not-found"
+      ) {
+        setMessage("Username or Password is wrong");
+      } else if (error.code === "auth/invalid-email") {
+        setMessage("Please enter a valid email address");
+      } else if (error.code === "auth/too-many-requests") {
+        setMessage(
+          "Too many login attempts. Please try again later."
+        );
+      } else {
+        setMessage("Login failed. Please try again.");
+      }
     }
   };
 
@@ -89,9 +118,7 @@ function Login() {
           <div
             key={index}
             className={`login-slide ${
-              index === currentSlide
-                ? "active"
-                : ""
+              index === currentSlide ? "active" : ""
             }`}
             style={{
               backgroundImage: `url(${slide.image})`,
@@ -102,7 +129,6 @@ function Login() {
         <div className="login-overlay" />
 
       </div>
-
 
       {/* ======================================
           LEFT CONTENT
@@ -143,7 +169,6 @@ function Login() {
 
         </div>
 
-
         {/* SLIDE INDICATORS */}
 
         <div className="slide-indicators">
@@ -166,7 +191,6 @@ function Login() {
         </div>
 
       </div>
-
 
       {/* ======================================
           LOGIN CARD
@@ -193,8 +217,7 @@ function Login() {
 
           </div>
 
-
-          {/* USERNAME */}
+          {/* USERNAME / EMAIL */}
 
           <div className="input-group">
 
@@ -210,7 +233,7 @@ function Login() {
 
               <input
                 type="text"
-                placeholder="Enter your username"
+                placeholder="Enter your email"
                 value={username}
                 onChange={(e) => {
                   setUsername(e.target.value);
@@ -223,7 +246,6 @@ function Login() {
 
           </div>
 
-
           {/* PASSWORD */}
 
           <div className="input-group">
@@ -232,42 +254,47 @@ function Login() {
               Password
             </label>
 
-         <div className="input-wrapper">
+            <div className="input-wrapper">
 
-  <span className="input-icon">
-    🔒
-  </span>
+              <span className="input-icon">
+                🔒
+              </span>
 
-  <input
-    type={showPassword ? "text" : "password"}
-    placeholder="Enter your password"
-    value={password}
-    onChange={(e) => {
-      setPassword(e.target.value);
-      setMessage("");
-    }}
-    onKeyDown={handleKeyDown}
-  />
+              <input
+                type={
+                  showPassword
+                    ? "text"
+                    : "password"
+                }
+                placeholder="Enter your password"
+                value={password}
+                onChange={(e) => {
+                  setPassword(e.target.value);
+                  setMessage("");
+                }}
+                onKeyDown={handleKeyDown}
+              />
 
-  <button
-    type="button"
-    className="password-toggle"
-    onClick={() =>
-      setShowPassword(!showPassword)
-    }
-    aria-label={
-      showPassword
-        ? "Hide password"
-        : "Show password"
-    }
-  >
-    {showPassword ? "👁️" : "👁️‍🗨️"}
-  </button>
+              <button
+                type="button"
+                className="password-toggle"
+                onClick={() =>
+                  setShowPassword(!showPassword)
+                }
+                aria-label={
+                  showPassword
+                    ? "Hide password"
+                    : "Show password"
+                }
+              >
+                {showPassword
+                  ? "👁️"
+                  : "👁️‍🗨️"}
+              </button>
 
-</div>
+            </div>
 
           </div>
-
 
           {/* ERROR */}
 
@@ -276,7 +303,6 @@ function Login() {
               ⚠ {message}
             </div>
           )}
-
 
           {/* LOGIN BUTTON */}
 
@@ -294,21 +320,7 @@ function Login() {
             </span>
           </button>
 
-
-          {/* DEMO */}
-
-          <div className="demo-box">
-
-            <span>
-              Demo Account
-            </span>
-
-            <strong>
-              admin / 12345
-            </strong>
-
-          </div>
-
+          {/* FOOTER */}
 
           <div className="login-footer">
 

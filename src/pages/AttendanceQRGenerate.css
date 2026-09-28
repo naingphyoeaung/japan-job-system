@@ -1,0 +1,291 @@
+.attendance-qr-page {
+  min-height: calc(100vh - 70px);
+  padding: 30px;
+  background: #f8fafc;
+}
+
+.attendance-qr-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 25px;
+}
+
+.attendance-qr-header h1 {
+  margin: 0;
+  color: #1e1b4b;
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.attendance-qr-header p {
+  margin: 6px 0 0;
+  color: #64748b;
+  font-size: 14px;
+}
+
+.attendance-qr-date {
+  padding: 10px 16px;
+  border-radius: 10px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  color: #475569;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+
+/* CONTENT */
+
+.attendance-qr-content {
+  max-width: 1000px;
+}
+
+
+/* MAIN CARD */
+
+.attendance-qr-card {
+  padding: 28px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 18px;
+  box-shadow: 0 8px 25px rgba(15, 23, 42, 0.06);
+}
+
+
+/* CARD HEADER */
+
+.attendance-qr-card-header {
+  margin-bottom: 22px;
+}
+
+.attendance-qr-card-header h2 {
+  margin: 0;
+  color: #312e81;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.attendance-qr-card-header p {
+  margin: 6px 0 0;
+  color: #64748b;
+  font-size: 14px;
+}
+
+
+/* SELECT */
+
+.attendance-qr-select-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 520px;
+}
+
+.attendance-qr-select-group label {
+  color: #334155;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.attendance-qr-select-group select {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #1e293b;
+  font-size: 14px;
+  outline: none;
+  cursor: pointer;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.attendance-qr-select-group select:focus {
+  border-color: #6366f1;
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.12);
+}
+
+
+/* RESULT */
+
+.attendance-qr-result {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 35px;
+  row-gap: 20px;
+  align-items: center;
+  margin-top: 28px;
+  padding-top: 28px;
+  border-top: 1px solid #e2e8f0;
+}
+
+
+/* QR CODE */
+
+.attendance-qr-code {
+  grid-row: span 2;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 252px;
+  height: 252px;
+  box-sizing: border-box;
+
+  padding: 15px;
+
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.05);
+}
+
+.attendance-qr-code canvas {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+
+/* STUDENT INFO */
+
+.attendance-qr-student-info {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.attendance-qr-student-info h3 {
+  margin: 0 0 5px;
+  color: #1e1b4b;
+  font-size: 21px;
+  font-weight: 700;
+}
+
+.attendance-qr-student-info p {
+  margin: 0;
+  color: #64748b;
+  font-size: 14px;
+}
+
+.attendance-qr-student-info p::first-line {
+  color: #475569;
+}
+
+
+/* ACTIONS */
+
+.attendance-qr-actions {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.attendance-qr-actions button {
+  border: none;
+  border-radius: 10px;
+  padding: 11px 20px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.attendance-qr-actions button:first-child {
+  background: #4f46e5;
+  color: #ffffff;
+}
+
+.attendance-qr-actions button:first-child:hover {
+  background: #4338ca;
+  transform: translateY(-1px);
+  box-shadow: 0 5px 12px rgba(79, 70, 229, 0.2);
+}
+
+.attendance-qr-actions button:last-child {
+  background: #eef2ff;
+  color: #4f46e5;
+}
+
+.attendance-qr-actions button:last-child:hover {
+  background: #e0e7ff;
+  transform: translateY(-1px);
+}
+
+
+/* EMPTY */
+
+.attendance-qr-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 150px;
+  margin-top: 25px;
+
+  border: 1px dashed #cbd5e1;
+  border-radius: 14px;
+  background: #f8fafc;
+}
+
+.attendance-qr-empty p {
+  margin: 0;
+  color: #64748b;
+  font-size: 14px;
+}
+
+
+/* MOBILE */
+
+@media (max-width: 650px) {
+  .attendance-qr-page {
+    padding: 20px;
+  }
+
+  .attendance-qr-header {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .attendance-qr-header h1 {
+    font-size: 24px;
+  }
+
+  .attendance-qr-card {
+    padding: 20px;
+  }
+
+  .attendance-qr-result {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .attendance-qr-code {
+    width: 252px;
+    height: 252px;
+  }
+
+  .attendance-qr-student-info {
+    width: 100%;
+  }
+
+  .attendance-qr-actions {
+    width: 100%;
+    flex-direction: column;
+  }
+
+  .attendance-qr-actions button {
+    width: 100%;
+  }
+}

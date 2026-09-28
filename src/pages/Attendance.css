@@ -1,0 +1,640 @@
+/* =========================================================
+   ATTENDANCE PAGE
+========================================================= */
+
+.attendance-page {
+  width: 100%;
+  min-width: 0;
+  padding: 30px 34px 50px;
+  box-sizing: border-box;
+  color: #172033;
+}
+
+
+/* =========================================================
+   HEADER
+========================================================= */
+
+.attendance-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 28px;
+}
+
+.attendance-header h1 {
+  margin: 0;
+  color: #172033;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.5px;
+}
+
+.attendance-header p {
+  margin: 7px 0 0;
+  color: #8a94a6;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.attendance-date {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 38px;
+  padding: 0 14px;
+  box-sizing: border-box;
+
+  border: 1px solid #e7eaf0;
+  border-radius: 9px;
+  background: #ffffff;
+
+  color: #5f6b7a;
+  font-size: 12px;
+  font-weight: 600;
+
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+}
+
+
+/* =========================================================
+   SUMMARY CARDS
+========================================================= */
+
+.attendance-summary {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 28px;
+}
+
+.attendance-card {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+
+  padding: 18px 18px 17px;
+
+  border: 1px solid #e8ebf1;
+  border-radius: 13px;
+  background: #ffffff;
+
+  box-shadow:
+    0 2px 8px rgba(15, 23, 42, 0.025),
+    0 8px 24px rgba(15, 23, 42, 0.025);
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.attendance-card::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 3px;
+  height: 100%;
+  background: #6366f1;
+  opacity: 0.9;
+}
+
+.attendance-card:hover {
+  transform: translateY(-2px);
+  border-color: #dde2eb;
+  box-shadow:
+    0 5px 14px rgba(15, 23, 42, 0.05),
+    0 14px 30px rgba(15, 23, 42, 0.045);
+}
+
+.attendance-card span {
+  display: block;
+  margin-bottom: 9px;
+
+  color: #8a94a6;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.1px;
+}
+
+.attendance-card strong {
+  display: block;
+
+  color: #172033;
+  font-size: 25px;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.4px;
+}
+
+.attendance-card strong.present {
+  color: #16a34a;
+}
+
+.attendance-card strong.absent {
+  color: #dc2626;
+}
+
+.attendance-card strong.late {
+  color: #d97706;
+}
+
+
+/* Attendance Rate Highlight */
+
+.attendance-card:last-child {
+  border-color: #dfe3ff;
+  background:
+    linear-gradient(
+      135deg,
+      #ffffff 0%,
+      #fafaff 100%
+    );
+}
+
+.attendance-card:last-child::before {
+  background: #4f46e5;
+}
+
+.attendance-card:last-child strong {
+  color: #4f46e5;
+}
+
+
+/* =========================================================
+   SECTION
+========================================================= */
+
+.attendance-section {
+  width: 100%;
+  box-sizing: border-box;
+
+  padding: 24px;
+
+  border: 1px solid #e8ebf1;
+  border-radius: 15px;
+  background: #ffffff;
+
+  box-shadow:
+    0 2px 8px rgba(15, 23, 42, 0.025),
+    0 8px 24px rgba(15, 23, 42, 0.025);
+}
+
+.section-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  margin-bottom: 20px;
+  padding-bottom: 17px;
+
+  border-bottom: 1px solid #eef0f4;
+}
+
+.section-title h2 {
+  margin: 0;
+
+  color: #202938;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: -0.2px;
+}
+
+.section-title p {
+  margin: 5px 0 0;
+
+  color: #96a0af;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+
+/* =========================================================
+   CLASS GRID
+========================================================= */
+
+.class-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+
+/* =========================================================
+   CLASS CARD
+========================================================= */
+
+.class-card {
+  position: relative;
+  min-width: 0;
+
+  padding: 18px;
+
+  border: 1px solid #e7eaf0;
+  border-radius: 12px;
+  background: #ffffff;
+
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.class-card:hover {
+  transform: translateY(-2px);
+
+  border-color: #d8dcf0;
+
+  box-shadow:
+    0 7px 18px rgba(15, 23, 42, 0.05),
+    0 16px 30px rgba(15, 23, 42, 0.035);
+}
+
+
+/* =========================================================
+   CLASS HEADER
+========================================================= */
+
+.class-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+
+  padding-bottom: 15px;
+
+  border-bottom: 1px solid #eef0f4;
+}
+
+.class-header h3 {
+  margin: 0;
+
+  color: #202938;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.class-header span {
+  display: block;
+
+  margin-top: 4px;
+
+  color: #98a1af;
+  font-size: 10px;
+  font-weight: 500;
+}
+
+.class-badge {
+  flex: 0 0 auto;
+
+  width: 38px;
+  height: 38px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid #e0e4ff;
+  border-radius: 10px;
+
+  background: #f2f3ff;
+  color: #4f46e5;
+
+  font-size: 15px;
+  font-weight: 700;
+
+  box-sizing: border-box;
+}
+
+
+/* =========================================================
+   CLASS STATS
+========================================================= */
+
+.class-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+
+  padding: 16px 0;
+}
+
+.class-stats div {
+  min-width: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+
+  padding: 9px 10px;
+
+  border: 1px solid #f0f2f5;
+  border-radius: 7px;
+
+  background: #fafbfc;
+}
+
+.class-stats span {
+  min-width: 0;
+
+  color: #8993a2;
+  font-size: 10px;
+  font-weight: 500;
+}
+
+.class-stats strong {
+  color: #344054;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+
+/* =========================================================
+   STATUS COLORS
+========================================================= */
+
+.present {
+  color: #16a34a !important;
+}
+
+.absent {
+  color: #dc2626 !important;
+}
+
+.late {
+  color: #d97706 !important;
+}
+
+
+/* =========================================================
+   CLASS FOOTER
+========================================================= */
+
+.class-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+
+  padding-top: 15px;
+
+  border-top: 1px solid #eef0f4;
+}
+
+.class-footer > div {
+  min-width: 0;
+}
+
+.class-footer span {
+  display: block;
+
+  margin-bottom: 3px;
+
+  color: #98a1af;
+  font-size: 10px;
+  font-weight: 500;
+}
+
+.class-footer strong {
+  display: block;
+
+  color: #4f46e5;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.class-footer button {
+  flex: 0 0 auto;
+
+  height: 34px;
+  padding: 0 12px;
+
+  border: 1px solid #4f46e5;
+  border-radius: 7px;
+
+  background: #4f46e5;
+  color: #ffffff;
+
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.class-footer button:hover {
+  border-color: #4338ca;
+  background: #4338ca;
+
+  transform: translateY(-1px);
+
+  box-shadow:
+    0 4px 10px rgba(79, 70, 229, 0.18);
+}
+
+
+/* =========================================================
+   EMPTY STATE
+========================================================= */
+
+.attendance-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 220px;
+  padding: 30px 20px;
+
+  color: #8d97a6;
+  text-align: center;
+}
+
+.attendance-empty h3 {
+  margin: 0 0 6px;
+
+  color: #3d4654;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.attendance-empty p {
+  margin: 0;
+
+  color: #9aa3b1;
+  font-size: 11px;
+}
+
+
+/* =========================================================
+   RESPONSIVE — TABLET
+========================================================= */
+
+@media (max-width: 1200px) {
+  .attendance-page {
+    padding: 26px 28px 45px;
+  }
+
+  .attendance-summary {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .class-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+
+/* =========================================================
+   RESPONSIVE — SMALL TABLET
+========================================================= */
+
+@media (max-width: 850px) {
+  .attendance-page {
+    padding: 24px 20px 40px;
+  }
+
+  .attendance-summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .attendance-section {
+    padding: 20px;
+  }
+
+  .class-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* =========================================================
+   RESPONSIVE — MOBILE
+========================================================= */
+
+@media (max-width: 600px) {
+  .attendance-page {
+    padding: 20px 15px 35px;
+  }
+
+  .attendance-header {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+
+  .attendance-header h1 {
+    font-size: 24px;
+  }
+
+  .attendance-header p {
+    font-size: 12px;
+  }
+
+  .attendance-date {
+    min-height: 34px;
+    padding: 0 11px;
+    font-size: 11px;
+  }
+
+  .attendance-summary {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+
+  .attendance-card {
+    padding: 15px;
+    border-radius: 11px;
+  }
+
+  .attendance-card span {
+    margin-bottom: 7px;
+    font-size: 10px;
+  }
+
+  .attendance-card strong {
+    font-size: 21px;
+  }
+
+  .attendance-section {
+    padding: 16px;
+    border-radius: 12px;
+  }
+
+  .section-title {
+    margin-bottom: 15px;
+    padding-bottom: 13px;
+  }
+
+  .section-title h2 {
+    font-size: 15px;
+  }
+
+  .section-title p {
+    font-size: 10px;
+  }
+
+  .class-grid {
+    gap: 12px;
+  }
+
+  .class-card {
+    padding: 15px;
+  }
+
+  .class-header h3 {
+    font-size: 14px;
+  }
+
+  .class-stats {
+    gap: 7px;
+    padding: 13px 0;
+  }
+
+  .class-stats div {
+    padding: 8px;
+  }
+
+  .class-footer {
+    gap: 8px;
+  }
+
+  .class-footer button {
+    padding: 0 10px;
+    font-size: 9px;
+  }
+}
+
+
+/* =========================================================
+   VERY SMALL MOBILE
+========================================================= */
+
+@media (max-width: 400px) {
+  .attendance-summary {
+    grid-template-columns: 1fr;
+  }
+
+  .attendance-card:last-child {
+    grid-column: auto;
+  }
+
+  .class-stats {
+    grid-template-columns: 1fr;
+  }
+}

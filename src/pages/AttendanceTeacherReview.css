@@ -1,0 +1,472 @@
+.attendance-teacher-review-page {
+  min-height: 100vh;
+  padding: 30px 40px 60px;
+  background: #f7f8fc;
+  box-sizing: border-box;
+}
+
+.attendance-teacher-review-header {
+  max-width: 1100px;
+  margin: 0 auto 24px;
+}
+
+.attendance-review-back-button {
+  border: none;
+  background: transparent;
+  color: #4f46e5;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 0;
+  margin-bottom: 12px;
+  cursor: pointer;
+}
+
+.attendance-teacher-review-header h1 {
+  margin: 0;
+  color: #172033;
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.attendance-teacher-review-header p {
+  margin: 6px 0 0;
+  color: #7b8497;
+  font-size: 14px;
+}
+
+.attendance-teacher-review-form {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.attendance-review-card {
+  background: #ffffff;
+  border: 1px solid #e8ebf2;
+  border-radius: 16px;
+  padding: 24px;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 18px rgba(30, 41, 59, 0.04);
+}
+
+.attendance-review-section-title {
+  margin-bottom: 22px;
+}
+
+.attendance-review-section-title h2 {
+  margin: 0;
+  color: #202938;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.attendance-review-section-title p {
+  margin: 5px 0 0;
+  color: #8992a4;
+  font-size: 13px;
+}
+
+.attendance-review-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.attendance-review-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.attendance-review-field label {
+  color: #374151;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.attendance-review-field label span {
+  color: #ef4444;
+}
+
+.attendance-review-field input,
+.attendance-review-field select,
+.attendance-review-card textarea {
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid #dfe3eb;
+  border-radius: 9px;
+  background: #ffffff;
+  color: #273142;
+  font-size: 14px;
+  padding: 11px 13px;
+  outline: none;
+  transition: border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.attendance-review-field input:focus,
+.attendance-review-field select:focus,
+.attendance-review-card textarea:focus {
+  border-color: #6366f1;
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+}
+
+.attendance-review-field input[readonly] {
+  background: #f7f8fb;
+  color: #667085;
+}
+
+.attendance-review-student-preview {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 22px;
+  padding: 14px;
+  border-radius: 12px;
+  background: #f7f8ff;
+  border: 1px solid #e8e9ff;
+}
+
+.attendance-review-avatar {
+  width: 46px;
+  height: 46px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #6366f1;
+  color: white;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.attendance-review-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.attendance-review-student-preview strong {
+  display: block;
+  color: #263143;
+  font-size: 14px;
+}
+
+.attendance-review-student-preview span {
+  display: block;
+  margin-top: 3px;
+  color: #8b94a7;
+  font-size: 12px;
+}
+
+.attendance-review-rating-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.attendance-review-rating-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 15px 16px;
+  border: 1px solid #edf0f5;
+  border-radius: 11px;
+  background: #fafbfc;
+}
+
+.attendance-review-rating-label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.attendance-review-rating-label strong {
+  min-width: 125px;
+  color: #303949;
+  font-size: 14px;
+}
+
+.attendance-review-rating-label span {
+  color: #7d8799;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.attendance-review-stars {
+  display: flex;
+  gap: 5px;
+}
+
+.attendance-review-stars button {
+  border: none;
+  background: transparent;
+  padding: 2px;
+  color: #d8dce5;
+  font-size: 27px;
+  line-height: 1;
+  cursor: pointer;
+  transition: transform 0.15s ease,
+    color 0.15s ease;
+}
+
+.attendance-review-stars button:hover {
+  transform: scale(1.1);
+}
+
+.attendance-review-stars button.active {
+  color: #f59e0b;
+}
+
+.attendance-review-overall {
+  margin-top: 22px;
+  padding: 18px;
+  border-radius: 12px;
+  background: #f7f7ff;
+  border: 1px solid #e8e8ff;
+}
+
+.attendance-review-overall > div:first-child {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.attendance-review-overall span {
+  color: #687287;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.attendance-review-overall strong {
+  color: #4f46e5;
+  font-size: 20px;
+}
+
+.attendance-review-overall-bar {
+  height: 7px;
+  margin-top: 12px;
+  overflow: hidden;
+  border-radius: 20px;
+  background: #e4e6f0;
+}
+
+.attendance-review-overall-bar div {
+  width: var(--review-width);
+  height: 100%;
+  border-radius: inherit;
+  background: #6366f1;
+  transition: width 0.2s ease;
+}
+
+.attendance-review-card textarea {
+  resize: vertical;
+  min-height: 140px;
+  font-family: inherit;
+  line-height: 1.6;
+}
+
+.attendance-review-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+.attendance-review-cancel-button,
+.attendance-review-save-button {
+  min-width: 120px;
+  padding: 11px 18px;
+  border-radius: 9px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.attendance-review-cancel-button {
+  border: 1px solid #dfe3eb;
+  background: #ffffff;
+  color: #596579;
+}
+
+.attendance-review-save-button {
+  border: 1px solid #4f46e5;
+  background: #4f46e5;
+  color: #ffffff;
+}
+
+.attendance-review-save-button:hover {
+  background: #4338ca;
+}
+
+@media (max-width: 700px) {
+  .attendance-teacher-review-page {
+    padding: 22px 16px 40px;
+  }
+
+  .attendance-review-card {
+    padding: 18px;
+  }
+
+  .attendance-review-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .attendance-review-rating-row {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .attendance-review-rating-label {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .attendance-review-stars {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .attendance-review-form-actions {
+    flex-direction: column-reverse;
+  }
+
+  .attendance-review-cancel-button,
+  .attendance-review-save-button {
+    width: 100%;
+  }
+}
+
+/* =========================================
+   CLASS / STUDENT REVIEW LIST
+========================================= */
+
+.attendance-review-empty {
+  padding: 35px 20px;
+  text-align: center;
+  color: #8b94a7;
+  font-size: 14px;
+}
+
+.attendance-review-student-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.attendance-review-student-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 14px 16px;
+  border: 1px solid #edf0f5;
+  border-radius: 12px;
+  background: #fafbfc;
+  transition: 0.2s ease;
+}
+
+.attendance-review-student-row:hover {
+  border-color: #dfe2ff;
+  background: #f8f8ff;
+}
+
+.attendance-review-student-row.selected {
+  border-color: #6366f1;
+  background: #f6f6ff;
+}
+
+.attendance-review-student-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.attendance-review-student-info > div:last-child {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.attendance-review-student-info strong {
+  color: #263143;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.attendance-review-student-info span {
+  margin-top: 3px;
+  color: #8b94a7;
+  font-size: 12px;
+}
+
+.attendance-review-student-info small {
+  margin-top: 3px;
+  color: #a0a8b8;
+  font-size: 11px;
+}
+
+.attendance-review-student-action {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.attendance-review-reviewed {
+  padding: 5px 9px;
+  border-radius: 20px;
+  background: #e8f8ef;
+  color: #16834d;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.attendance-review-select-button {
+  min-width: 90px;
+  border: 1px solid #6366f1;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #4f46e5;
+  padding: 8px 13px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.attendance-review-select-button:hover {
+  background: #6366f1;
+  color: #ffffff;
+}
+
+.attendance-review-student-row.selected
+  .attendance-review-select-button {
+  background: #6366f1;
+  color: #ffffff;
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 700px) {
+  .attendance-review-student-row {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .attendance-review-student-action {
+    width: 100%;
+    justify-content: flex-end;
+  }
+
+  .attendance-review-select-button {
+    min-width: 100px;
+  }
+}

@@ -1,59 +1,135 @@
-import { Link, useNavigate } from "react-router-dom";
+import { useState } from "react";
+import { Link, useNavigate, useLocation } from "react-router-dom";
+import "./Sidebar.css";
 
 function Sidebar() {
+  const navigate = useNavigate();
+  const location = useLocation();
 
-const navigate = useNavigate();
+  const [attendanceOpen, setAttendanceOpen] = useState(
+    location.pathname.startsWith("/attendance")
+  );
 
-const logout = () => {
+  const logout = () => {
+    localStorage.removeItem("login");
+    navigate("/");
+  };
 
-  localStorage.removeItem("login");
-
-  navigate("/");
-
-};
   return (
     <div className="sidebar">
 
-      <h2>Admin Panel</h2>
+      <div className="sidebar-header">
+        <h2>Admin Panel</h2>
+      </div>
 
-      <ul>
+      <nav className="sidebar-nav">
 
+        <Link
+          to="/dashboard"
+          className={`sidebar-link ${
+            location.pathname === "/dashboard" ? "active" : ""
+          }`}
+        >
+          Dashboard
+        </Link>
 
-        <li>
-          <Link to="/dashboard">
-            Dashboard
-          </Link>
-        </li>
+        <Link
+          to="/students"
+          className={`sidebar-link ${
+            location.pathname === "/students" ? "active" : ""
+          }`}
+        >
+          Students
+        </Link>
 
-        <li>
-          <Link to="/students">
-            Students
-          </Link>
-        </li>
+        <Link
+          to="/jobs"
+          className={`sidebar-link ${
+            location.pathname === "/jobs" ? "active" : ""
+          }`}
+        >
+          Jobs
+        </Link>
 
-        <li>
-          <Link to="/jobs">
-            Jobs
-          </Link>
-        </li>
+        <Link
+          to="/companies"
+          className={`sidebar-link ${
+            location.pathname === "/companies" ? "active" : ""
+          }`}
+        >
+          Companies
+        </Link>
 
-        <li>
-          <Link to="/companies">
-            Companies
-          </Link>
-        </li>
+        <Link
+          to="/applications"
+          className={`sidebar-link ${
+            location.pathname === "/applications" ? "active" : ""
+          }`}
+        >
+          Applications
+        </Link>
 
-        <li>
-          <Link to="/applications">
-            Applications
-          </Link>
-        </li>
+        {/* Attendance */}
+        <button
+          type="button"
+          className={`sidebar-link attendance-button ${
+            location.pathname.startsWith("/attendance") ? "active" : ""
+          }`}
+          onClick={() => setAttendanceOpen(!attendanceOpen)}
+        >
+          <span>Attendance</span>
+          <span className={`arrow ${attendanceOpen ? "open" : ""}`}>
+            ▾
+          </span>
+        </button>
 
-      </ul>
-      <li onClick={logout}>
-       Logout
-      </li>
-      
+        {/* Attendance Submenu */}
+        {attendanceOpen && (
+          <div className="attendance-submenu">
+
+            <Link to="/attendance">
+              Summary
+            </Link>
+
+            <Link to="/attendance/students-management">
+              Student Management
+            </Link>
+
+            <Link to="/attendance/students">
+              Student Attendance
+            </Link>
+
+            <Link to="/attendance/scan">
+              QR Scan
+            </Link>
+
+            <Link to="/attendance/qr-generate">
+              QR Generate
+            </Link>
+
+            <Link to="/attendance/teacher-review">
+              Teacher Review
+            </Link>
+
+            <Link to="/attendance/history">
+              History
+            </Link>
+
+          </div>
+        )}
+
+      </nav>
+
+      <div className="sidebar-bottom">
+        <button
+          type="button"
+          className="logout-btn"
+          onClick={logout}
+        >
+          Logout
+        </button>
+      </div>
+
     </div>
   );
 }

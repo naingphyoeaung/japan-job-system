@@ -1,5 +1,6 @@
 import { Outlet, NavLink, useNavigate } from "react-router-dom";
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import "./Sidebar.css";
 
 import {
   Menu,
@@ -9,21 +10,59 @@ import {
   BriefcaseBusiness,
   Building2,
   FileText,
+  CalendarCheck,
   Settings,
   Bell,
   LogOut,
+  ChevronDown,
 } from "lucide-react";
+
+import {
+  onAuthStateChanged,
+  signOut,
+} from "firebase/auth";
+
+import { auth } from "../firebase/firebase";
 
 import "./Layout.css";
 
 function Layout() {
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
+  const [attendanceOpen, setAttendanceOpen] = useState(false);
+  const [currentUser, setCurrentUser] = useState(null);
 
   const navigate = useNavigate();
 
-  const handleLogout = () => {
-    localStorage.removeItem("login");
-    navigate("/login");
+  // ==========================================
+  // FIREBASE CURRENT USER
+  // ==========================================
+
+  useEffect(() => {
+    const unsubscribe = onAuthStateChanged(
+      auth,
+      (user) => {
+        setCurrentUser(user);
+      }
+    );
+
+    return () => unsubscribe();
+  }, []);
+
+  // ==========================================
+  // LOGOUT
+  // ==========================================
+
+  const handleLogout = async () => {
+    try {
+      await signOut(auth);
+
+      // Remove old login flag
+      localStorage.removeItem("login");
+
+      navigate("/login", { replace: true });
+    } catch (error) {
+      console.error("Logout error:", error);
+    }
   };
 
   return (
@@ -60,6 +99,8 @@ function Layout() {
 
         <nav className="sidebar-nav">
 
+          {/* DASHBOARD */}
+
           <NavLink
             to="/dashboard"
             className="nav-item"
@@ -74,6 +115,8 @@ function Layout() {
             </span>
           </NavLink>
 
+
+          {/* STUDENTS */}
 
           <NavLink
             to="/students"
@@ -90,6 +133,8 @@ function Layout() {
           </NavLink>
 
 
+          {/* JOBS */}
+
           <NavLink
             to="/jobs"
             className="nav-item"
@@ -104,6 +149,8 @@ function Layout() {
             </span>
           </NavLink>
 
+
+          {/* COMPANIES */}
 
           <NavLink
             to="/companies"
@@ -120,6 +167,8 @@ function Layout() {
           </NavLink>
 
 
+          {/* APPLICATIONS */}
+
           <NavLink
             to="/applications"
             className="nav-item"
@@ -133,6 +182,110 @@ function Layout() {
               Applications
             </span>
           </NavLink>
+
+
+          {/* =========================
+              ATTENDANCE
+          ========================= */}
+
+          <div className="attendance-menu">
+
+            <button
+              type="button"
+              className="nav-item attendance-menu-button"
+              title="Attendance"
+              onClick={() => {
+                if (sidebarCollapsed) {
+                  setSidebarCollapsed(false);
+                }
+
+                setAttendanceOpen(
+                  (prev) => !prev
+                );
+              }}
+            >
+
+              <span className="nav-icon">
+                <CalendarCheck size={20} />
+              </span>
+
+              <span className="nav-label">
+                Attendance
+              </span>
+
+              <ChevronDown
+                size={16}
+                className={`attendance-arrow ${
+                  attendanceOpen
+                    ? "attendance-arrow-open"
+                    : ""
+                }`}
+              />
+
+            </button>
+
+
+            {/* ATTENDANCE SUB MENU */}
+
+            {attendanceOpen &&
+              !sidebarCollapsed && (
+
+                <div className="attendance-submenu">
+
+                  <NavLink
+                    to="/attendance"
+                    className="attendance-sub-item"
+                  >
+                    Summary
+                  </NavLink>
+
+                  <NavLink
+                    to="/attendance/students-management"
+                    className="attendance-sub-item"
+                  >
+                    Student Management
+                  </NavLink>
+
+                  <NavLink
+                    to="/attendance/students"
+                    className="attendance-sub-item"
+                  >
+                    Student Attendance
+                  </NavLink>
+
+                  <NavLink
+                    to="/attendance/scan"
+                    className="attendance-sub-item"
+                  >
+                    QR Scan
+                  </NavLink>
+
+                  <NavLink
+                    to="/attendance/qr-generate"
+                    className="attendance-sub-item"
+                  >
+                    QR Generate
+                  </NavLink>
+
+                  <NavLink
+                    to="/attendance/teacher-review"
+                    className="attendance-sub-item"
+                  >
+                    Teacher Review
+                  </NavLink>
+
+                  <NavLink
+                    to="/attendance/history"
+                    className="attendance-sub-item"
+                  >
+                    History
+                  </NavLink>
+
+                </div>
+
+              )}
+
+          </div>
 
         </nav>
 
@@ -162,14 +315,14 @@ function Layout() {
 
       {/* =========================
           MAIN AREA
-      ========================= */}
+          ========================= */}
 
       <div className="main-area">
 
 
         {/* =========================
             TOP NAVBAR
-        ========================= */}
+            ========================= */}
 
         <header className="top-navbar">
 
@@ -227,7 +380,7 @@ function Layout() {
               <div className="admin-info">
 
                 <strong>
-                  Admin
+                  {currentUser?.email || "Admin"}
                 </strong>
 
                 <span>
@@ -260,7 +413,7 @@ function Layout() {
 
         {/* =========================
             CONTENT
-        ========================= */}
+            ========================= */}
 
         <main className="page-content">
           <Outlet />

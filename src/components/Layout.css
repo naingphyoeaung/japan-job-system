@@ -1,16 +1,27 @@
 /* =========================================================
    GLOBAL RESET
 ========================================================= */
+html,
+body,
+#root {
+  font-family: "Roboto", sans-serif;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
 
 html,
 body,
 #root {
   width: 100%;
   min-width: 0;
-
+  min-height: 100%;
   margin: 0;
   padding: 0;
-
   box-sizing: border-box;
 }
 
@@ -20,21 +31,32 @@ body,
   box-sizing: border-box;
 }
 
+html,
+body {
+  overflow-x: hidden;
+}
+
+body {
+  overflow-y: auto;
+}
+
 
 /* =========================================================
-   APP
+   APP LAYOUT
 ========================================================= */
 
 .app-layout {
   width: 100%;
   min-height: 100vh;
 
-  display: flex;
-
   margin: 0;
   padding: 0;
 
+  display: flex;
+
   background: #f5f7fb;
+
+  overflow-x: hidden;
 }
 
 
@@ -50,6 +72,8 @@ body,
   bottom: 0;
 
   width: 250px;
+  min-width: 250px;
+  max-width: 250px;
 
   display: flex;
   flex-direction: column;
@@ -69,10 +93,13 @@ body,
 
   z-index: 1000;
 
-  overflow: hidden;
+  overflow-y: auto;
+  overflow-x: hidden;
 
   transition:
-    width 0.38s cubic-bezier(0.4, 0, 0.2, 1);
+    width 0.35s cubic-bezier(0.4, 0, 0.2, 1),
+    min-width 0.35s cubic-bezier(0.4, 0, 0.2, 1),
+    max-width 0.35s cubic-bezier(0.4, 0, 0.2, 1);
 
   isolation: isolate;
 }
@@ -165,6 +192,7 @@ body,
       translate(40px, 330px)
       scale(1.2);
   }
+
 }
 
 
@@ -187,6 +215,7 @@ body,
       translate(-50px, -300px)
       scale(1.15);
   }
+
 }
 
 
@@ -250,6 +279,7 @@ body,
   opacity: 1;
 
   transition:
+    width 0.25s ease,
     opacity 0.2s ease,
     transform 0.3s ease;
 }
@@ -301,6 +331,7 @@ body,
 .nav-item {
   position: relative;
 
+  width: 100%;
   min-height: 48px;
 
   display: flex;
@@ -311,10 +342,13 @@ body,
   padding: 0 15px;
 
   border-radius: 10px;
+  border: none;
 
   text-decoration: none;
 
   color: #64748b;
+
+  font-family: inherit;
 
   font-size: 14px;
   font-weight: 600;
@@ -402,6 +436,8 @@ body,
 ========================================================= */
 
 .nav-label {
+  width: auto;
+
   white-space: nowrap;
 
   opacity: 1;
@@ -409,6 +445,7 @@ body,
   transform: translateX(0);
 
   transition:
+    width 0.25s ease,
     opacity 0.2s ease,
     transform 0.3s ease;
 }
@@ -435,20 +472,26 @@ body,
 ========================================================= */
 
 .main-area {
+  position: relative;
+
   width: calc(100% - 250px);
 
+  min-width: 0;
   min-height: 100vh;
 
   margin-left: 250px;
+  margin-right: 0;
+
+  padding: 0;
 
   display: flex;
   flex-direction: column;
 
-  min-width: 0;
+  box-sizing: border-box;
 
   transition:
-    width 0.38s cubic-bezier(0.4, 0, 0.2, 1),
-    margin-left 0.38s cubic-bezier(0.4, 0, 0.2, 1);
+    width 0.35s cubic-bezier(0.4, 0, 0.2, 1),
+    margin-left 0.35s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 
@@ -503,12 +546,12 @@ body,
 
 
 /* =========================================================
-   ⭐ SIDEBAR TOGGLE ⭐
+   SIDEBAR TOGGLE
 ========================================================= */
 
 .sidebar-toggle {
-  width: 40px;
-  height: 40px;
+  width: 42px;
+  height: 42px;
 
   flex-shrink: 0;
 
@@ -516,11 +559,12 @@ body,
   align-items: center;
   justify-content: center;
 
-  border: 1px solid #e2e8f0;
+  border: 1px solid #e5e7eb;
 
   border-radius: 11px;
 
-  background: #ffffff;
+  background:
+    rgba(255, 255, 255, 0.9);
 
   color: #475569;
 
@@ -532,11 +576,11 @@ body,
     0 3px 10px rgba(15, 23, 42, 0.06);
 
   transition:
-    transform 0.25s ease,
-    background 0.25s ease,
-    color 0.25s ease,
-    border-color 0.25s ease,
-    box-shadow 0.25s ease;
+    background 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
 
@@ -553,16 +597,15 @@ body,
   border-color: #bfdbfe;
 
   transform:
-    translateY(-2px)
-    scale(1.03);
+    translateY(-1px);
 
   box-shadow:
-    0 7px 18px rgba(37, 99, 235, 0.14);
+    0 5px 15px rgba(37, 99, 235, 0.12);
 }
 
 
 .sidebar-toggle:active {
-  transform: scale(0.92);
+  transform: scale(0.94);
 }
 
 
@@ -571,6 +614,8 @@ body,
 ========================================================= */
 
 .page-title {
+  min-width: 0;
+
   color: #111827;
 
   font-size: 18px;
@@ -579,6 +624,9 @@ body,
   letter-spacing: -0.2px;
 
   white-space: nowrap;
+
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 
@@ -633,7 +681,7 @@ body,
 
 
 /* =========================================================
-   ADMIN
+   ADMIN PROFILE
 ========================================================= */
 
 .admin-profile {
@@ -651,6 +699,8 @@ body,
   display: flex;
   align-items: center;
   justify-content: center;
+
+  flex-shrink: 0;
 
   border-radius: 50%;
 
@@ -672,6 +722,8 @@ body,
 
 
 .admin-info {
+  min-width: 0;
+
   display: flex;
   flex-direction: column;
 
@@ -680,6 +732,12 @@ body,
 
 
 .admin-info strong {
+  max-width: 180px;
+
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+
   color: #1f2937;
 
   font-size: 13px;
@@ -722,6 +780,8 @@ body,
 
   color: #dc2626;
 
+  font-family: inherit;
+
   font-size: 12px;
   font-weight: 700;
 
@@ -759,22 +819,25 @@ body,
 
 
 /* =========================================================
-   ⭐ COLLAPSED SIDEBAR ⭐
+   COLLAPSED SIDEBAR
 ========================================================= */
 
 .app-layout.sidebar-collapsed .sidebar {
-  width: 78px;
+  width: 76px;
+  min-width: 76px;
+  max-width: 76px;
 }
 
 
 .app-layout.sidebar-collapsed .main-area {
-  width: calc(100% - 78px);
-
-  margin-left: 78px;
+  width: calc(100% - 76px);
+  margin-left: 76px;
 }
 
 
-/* LOGO */
+/* =========================================================
+   COLLAPSED LOGO
+========================================================= */
 
 .app-layout.sidebar-collapsed .sidebar-logo {
   justify-content: center;
@@ -791,13 +854,15 @@ body,
 
   opacity: 0;
 
-  transform: translateX(-10px);
-
   overflow: hidden;
+
+  transform: translateX(-10px);
 }
 
 
-/* NAV */
+/* =========================================================
+   COLLAPSED NAV
+========================================================= */
 
 .app-layout.sidebar-collapsed .sidebar-nav {
   padding-left: 10px;
@@ -820,15 +885,47 @@ body,
 
   opacity: 0;
 
-  transform: translateX(-10px);
-
   overflow: hidden;
+
+  white-space: nowrap;
+
+  transform: translateX(-10px);
 }
 
+
+.app-layout.sidebar-collapsed .nav-icon {
+  margin: 0;
+}
+
+
+/* =========================================================
+   COLLAPSED SETTINGS
+========================================================= */
 
 .app-layout.sidebar-collapsed .sidebar-bottom {
   padding-left: 10px;
   padding-right: 10px;
+}
+
+
+/* =========================================================
+   COLLAPSED ATTENDANCE
+========================================================= */
+
+.app-layout.sidebar-collapsed .attendance-menu-button {
+  justify-content: center;
+}
+
+
+.app-layout.sidebar-collapsed
+.attendance-menu-button
+.attendance-arrow {
+  display: none;
+}
+
+
+.app-layout.sidebar-collapsed .attendance-submenu {
+  display: none;
 }
 
 
@@ -850,10 +947,6 @@ body,
 
   top: 50%;
 
-  transform:
-    translateY(-50%)
-    translateX(-5px);
-
   padding: 7px 11px;
 
   border-radius: 7px;
@@ -872,6 +965,10 @@ body,
   pointer-events: none;
 
   opacity: 0;
+
+  transform:
+    translateY(-50%)
+    translateX(-5px);
 
   animation:
     tooltipShow 0.2s ease forwards;
@@ -892,6 +989,112 @@ body,
 
 
 /* =========================================================
+   ATTENDANCE MENU
+========================================================= */
+
+.attendance-menu {
+  width: 100%;
+}
+
+
+.attendance-menu-button {
+  width: 100%;
+
+  border: none;
+
+  background: transparent;
+
+  font-family: inherit;
+
+  text-align: left;
+
+  cursor: pointer;
+
+  position: relative;
+}
+
+
+.attendance-menu-button .attendance-arrow {
+  margin-left: auto;
+
+  flex-shrink: 0;
+
+  transition:
+    transform 0.25s ease;
+}
+
+
+.attendance-arrow-open {
+  transform: rotate(180deg);
+}
+
+
+/* =========================================================
+   ATTENDANCE SUB MENU
+========================================================= */
+
+.attendance-submenu {
+  margin: 4px 10px 8px 46px;
+
+  padding-left: 12px;
+
+  border-left:
+    1px solid
+    rgba(99, 102, 241, 0.25);
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 3px;
+}
+
+
+.attendance-sub-item {
+  display: flex;
+  align-items: center;
+
+  min-height: 38px;
+
+  padding: 8px 12px;
+
+  border-radius: 8px;
+
+  color: #64748b;
+
+  text-decoration: none;
+
+  font-size: 13px;
+  font-weight: 500;
+
+  transition:
+    background 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+
+
+.attendance-sub-item:hover {
+  background:
+    rgba(99, 102, 241, 0.08);
+
+  color: #4f46e5;
+
+  transform:
+    translateX(2px);
+}
+
+
+.attendance-sub-item.active {
+  background:
+    rgba(99, 102, 241, 0.12);
+
+  color: #4f46e5;
+
+  font-weight: 600;
+}
+
+
+/* =========================================================
    TABLET
 ========================================================= */
 
@@ -899,13 +1102,31 @@ body,
 
   .sidebar {
     width: 220px;
+    min-width: 220px;
+    max-width: 220px;
   }
+
 
   .main-area {
     width: calc(100% - 220px);
 
     margin-left: 220px;
   }
+
+
+  .app-layout.sidebar-collapsed .sidebar {
+    width: 76px;
+    min-width: 76px;
+    max-width: 76px;
+  }
+
+
+  .app-layout.sidebar-collapsed .main-area {
+    width: calc(100% - 76px);
+
+    margin-left: 76px;
+  }
+
 
   .top-navbar {
     padding: 0 20px;
@@ -922,6 +1143,8 @@ body,
 
   .sidebar {
     width: 220px;
+    min-width: 220px;
+    max-width: 220px;
 
     transform: translateX(0);
 
@@ -937,10 +1160,12 @@ body,
   }
 
 
-  /* mobile collapsed */
+  /* MOBILE COLLAPSED */
 
   .app-layout.sidebar-collapsed .sidebar {
     width: 220px;
+    min-width: 220px;
+    max-width: 220px;
 
     transform:
       translateX(-100%);
@@ -998,215 +1223,170 @@ body,
 
 }
 /* =========================================================
-   SIDEBAR COLLAPSE / EXPAND
+   GLOBAL PAGE WIDTH — FOLLOW MAIN AREA
 ========================================================= */
 
-/* Sidebar normal */
-.sidebar {
-  width: 250px !important;
-  min-width: 250px !important;
-  max-width: 250px !important;
+.main-area,
+.page-content {
+  width: 100%;
+  min-width: 0;
+  max-width: none;
+  box-sizing: border-box;
+}
 
-  left: 0 !important;
-  margin: 0 !important;
-
-  transition:
-    width 0.35s ease,
-    min-width 0.35s ease,
-    max-width 0.35s ease;
+.page-content {
+  flex: 1 1 auto;
+  overflow-x: hidden;
 }
 
 
-/* COLLAPSED */
-.app-layout.sidebar-collapsed .sidebar {
-  width: 76px !important;
-  min-width: 76px !important;
-  max-width: 76px !important;
+/* =========================================================
+   ALL PAGE ROOT CONTAINERS
+   Make page content use available width
+========================================================= */
+
+.page-content > * {
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+  box-sizing: border-box;
 }
 
 
-/* Main area normal */
-.main-area {
-  width: calc(100% - 250px) !important;
+/* =========================================================
+   COMMON PAGE WRAPPERS
+========================================================= */
 
-  min-width: 0 !important;
-
-  margin-left: 250px !important;
-  margin-right: 0 !important;
-
-  padding: 0 !important;
-
-  box-sizing: border-box !important;
-
-  transition:
-    width 0.35s ease,
-    margin-left 0.35s ease;
+.page-content > * > .page-container,
+.page-content > * > .page-wrapper,
+.page-content > * > .content-container,
+.page-content > * > .content-wrapper,
+.page-content > * > .container,
+.page-content > * > .main-container,
+.page-content > * > .dashboard-container,
+.page-content > * > .attendance-container,
+.page-content > * > .students-container {
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+  margin-left: 0;
+  margin-right: 0;
+  box-sizing: border-box;
 }
 
 
-/* COLLAPSED */
-.app-layout.sidebar-collapsed .main-area {
-  width: calc(100% - 76px) !important;
+/* =========================================================
+   COMMON CARDS / BOXES
+========================================================= */
 
-  margin-left: 76px !important;
+.page-content .card,
+.page-content .box,
+.page-content .panel,
+.page-content .section-card,
+.page-content .content-card {
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+
+/* =========================================================
+   TABLE WRAPPERS
+========================================================= */
+
+.page-content .table-container,
+.page-content .table-wrapper,
+.page-content .table-responsive {
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+  box-sizing: border-box;
+  overflow-x: auto;
+}
+
+
+/* =========================================================
+   FORMS / GRID
+========================================================= */
+
+.page-content form {
+  max-width: none;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.page-content .grid,
+.page-content .form-grid,
+.page-content .card-grid {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
 }
 
 
 /* =========================================================
    COLLAPSED SIDEBAR
+   PAGE + CONTENT FOLLOW 76px SIDEBAR
 ========================================================= */
 
-.app-layout.sidebar-collapsed .sidebar {
-  width: 76px;
-  min-width: 76px;
-}
-
-
-/* Main page becomes wider */
 .app-layout.sidebar-collapsed .main-area {
   width: calc(100% - 76px);
   margin-left: 76px;
 }
 
-
-/* =========================================================
-   LOGO
-========================================================= */
-
-.app-layout.sidebar-collapsed .sidebar-logo {
-  justify-content: center;
-  padding: 0;
-}
-
-
-.app-layout.sidebar-collapsed .logo-text {
-  width: 0;
-  opacity: 0;
-  overflow: hidden;
-
-  transform: translateX(-10px);
-
-  transition:
-    width 0.25s ease,
-    opacity 0.2s ease,
-    transform 0.25s ease;
+.app-layout.sidebar-collapsed .page-content {
+  width: 100%;
+  max-width: none;
 }
 
 
 /* =========================================================
-   NAVIGATION
+   EXPANDED SIDEBAR
 ========================================================= */
 
-.app-layout.sidebar-collapsed .sidebar-nav {
-  padding-left: 10px;
-  padding-right: 10px;
+.app-layout:not(.sidebar-collapsed) .main-area {
+  width: calc(100% - 250px);
+  margin-left: 250px;
 }
 
-
-.app-layout.sidebar-collapsed .nav-item {
-  justify-content: center;
-
-  padding-left: 0;
-  padding-right: 0;
-
-  gap: 0;
-}
-
-
-.app-layout.sidebar-collapsed .nav-label {
-  width: 0;
-
-  opacity: 0;
-
-  overflow: hidden;
-
-  white-space: nowrap;
-
-  transform: translateX(-10px);
-
-  transition:
-    width 0.25s ease,
-    opacity 0.2s ease,
-    transform 0.25s ease;
-}
-
-
-.app-layout.sidebar-collapsed .nav-icon {
-  margin: 0;
+.app-layout:not(.sidebar-collapsed) .page-content {
+  width: 100%;
+  max-width: none;
 }
 
 
 /* =========================================================
-   SETTINGS
+   TABLET
 ========================================================= */
 
-.app-layout.sidebar-collapsed .sidebar-bottom {
-  padding-left: 10px;
-  padding-right: 10px;
+@media (max-width: 900px) {
+
+  .app-layout:not(.sidebar-collapsed) .main-area {
+    width: calc(100% - 220px);
+    margin-left: 220px;
+  }
+
+  .app-layout.sidebar-collapsed .main-area {
+    width: calc(100% - 76px);
+    margin-left: 76px;
+  }
+
 }
 
 
 /* =========================================================
-   TOGGLE BUTTON
+   MOBILE
 ========================================================= */
 
-.sidebar-toggle {
-  width: 42px;
-  height: 42px;
+@media (max-width: 650px) {
 
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  .app-layout:not(.sidebar-collapsed) .main-area,
+  .app-layout.sidebar-collapsed .main-area {
+    width: 100%;
+    margin-left: 0;
+  }
 
-  flex-shrink: 0;
+  .page-content {
+    width: 100%;
+  }
 
-  border: 1px solid #e5e7eb;
-  border-radius: 11px;
-
-  background: rgba(255, 255, 255, 0.9);
-
-  color: #475569;
-
-  cursor: pointer;
-
-  transition:
-    background 0.2s ease,
-    color 0.2s ease,
-    border-color 0.2s ease,
-    transform 0.2s ease,
-    box-shadow 0.2s ease;
-}
-
-
-.sidebar-toggle:hover {
-  background: #eff6ff;
-
-  color: #2563eb;
-
-  border-color: #bfdbfe;
-
-  transform: translateY(-1px);
-
-  box-shadow:
-    0 5px 15px rgba(37, 99, 235, 0.12);
-}
-
-
-.sidebar-toggle:active {
-  transform: scale(0.94);
-}
-
-
-/* =========================================================
-   NAVBAR LEFT
-========================================================= */
-
-.navbar-left {
-  display: flex;
-
-  align-items: center;
-
-  gap: 14px;
-
-  min-width: 0;
 }

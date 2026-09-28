@@ -1,0 +1,1046 @@
+/* =========================================================
+   ATTENDANCE STUDENT ADD
+   PREMIUM ADMIN UI
+========================================================= */
+
+.public-registration-page {
+  min-height: 100%;
+  padding: 34px 36px 60px;
+  box-sizing: border-box;
+
+  background:
+    radial-gradient(
+      circle at 10% 0%,
+      rgba(99, 102, 241, 0.08),
+      transparent 28%
+    ),
+    radial-gradient(
+      circle at 90% 8%,
+      rgba(59, 130, 246, 0.07),
+      transparent 25%
+    ),
+    #f6f8fc;
+
+  color: #0f172a;
+}
+
+.registration-container {
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+/* =========================================================
+   HEADER
+========================================================= */
+
+.registration-header {
+  position: relative;
+  margin-bottom: 28px;
+  padding: 28px 30px;
+  overflow: hidden;
+
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  border-radius: 20px;
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.98),
+      rgba(248, 250, 255, 0.96)
+    );
+
+  box-shadow:
+    0 10px 30px rgba(15, 23, 42, 0.06),
+    0 2px 8px rgba(15, 23, 42, 0.03);
+}
+
+.registration-header::before {
+  content: "";
+  position: absolute;
+
+  top: -90px;
+  right: -70px;
+
+  width: 230px;
+  height: 230px;
+
+  border-radius: 50%;
+
+  background: rgba(99, 102, 241, 0.09);
+
+  filter: blur(2px);
+
+  pointer-events: none;
+}
+
+.registration-header::after {
+  content: "";
+  position: absolute;
+
+  right: 120px;
+  bottom: -90px;
+
+  width: 170px;
+  height: 170px;
+
+  border-radius: 50%;
+
+  background: rgba(59, 130, 246, 0.06);
+
+  filter: blur(10px);
+
+  pointer-events: none;
+}
+
+.registration-header > div {
+  position: relative;
+  z-index: 2;
+}
+
+.registration-header h1 {
+  margin: 0;
+
+  color: #0f172a;
+
+  font-size: 30px;
+  line-height: 1.2;
+  font-weight: 800;
+
+  letter-spacing: -0.6px;
+}
+
+.registration-header p {
+  margin: 8px 0 0;
+
+  color: #64748b;
+
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* =========================================================
+   FORM
+========================================================= */
+
+.registration-form {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+/* =========================================================
+   FORM SECTION
+========================================================= */
+
+.form-section {
+  position: relative;
+
+  padding: 26px 28px 30px;
+
+  overflow: hidden;
+
+  border: 1px solid #e5eaf2;
+  border-radius: 18px;
+
+  background: rgba(255, 255, 255, 0.96);
+
+  box-shadow:
+    0 10px 28px rgba(15, 23, 42, 0.045),
+    0 2px 6px rgba(15, 23, 42, 0.025);
+
+  animation: attendanceCardIn 0.45s ease both;
+}
+
+.form-section:nth-child(2) {
+  animation-delay: 0.04s;
+}
+
+.form-section:nth-child(3) {
+  animation-delay: 0.08s;
+}
+
+.form-section:nth-child(4) {
+  animation-delay: 0.12s;
+}
+
+.form-section:nth-child(5) {
+  animation-delay: 0.16s;
+}
+
+@keyframes attendanceCardIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================================================
+   SECTION TITLE
+========================================================= */
+
+.form-section h2 {
+  position: relative;
+
+  margin: 0 0 24px;
+  padding: 2px 0 17px 15px;
+
+  border-bottom: 1px solid #edf1f7;
+
+  color: #111827;
+
+  font-size: 17px;
+  line-height: 1.4;
+  font-weight: 750;
+
+  letter-spacing: -0.2px;
+}
+
+.form-section h2::before {
+  content: "";
+
+  position: absolute;
+
+  left: 0;
+  top: 3px;
+  bottom: 17px;
+
+  width: 4px;
+
+  border-radius: 10px;
+
+  background:
+    linear-gradient(
+      180deg,
+      #6366f1,
+      #3b82f6
+    );
+}
+
+/* =========================================================
+   FORM GRID
+========================================================= */
+
+.form-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  gap: 20px 22px;
+}
+
+/* =========================================================
+   FORM GROUP
+========================================================= */
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+
+  gap: 8px;
+
+  min-width: 0;
+}
+
+.form-group.full-width {
+  grid-column: 1 / -1;
+}
+
+/* =========================================================
+   LABEL
+========================================================= */
+
+.form-group label {
+  display: flex;
+  align-items: center;
+
+  gap: 3px;
+
+  color: #334155;
+
+  font-size: 12px;
+  line-height: 1.4;
+  font-weight: 700;
+
+  letter-spacing: 0.05px;
+}
+
+.form-group label span {
+  color: #ef4444;
+
+  font-size: 13px;
+  font-weight: 800;
+}
+
+/* =========================================================
+   INPUT / SELECT / TEXTAREA
+========================================================= */
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+
+  box-sizing: border-box;
+
+  border: 1px solid #d7deea;
+  border-radius: 11px;
+
+  outline: none;
+
+  background: #ffffff;
+
+  color: #0f172a;
+
+  font-family: inherit;
+  font-size: 13px;
+
+  transition:
+    border-color 0.22s ease,
+    box-shadow 0.22s ease,
+    background 0.22s ease,
+    transform 0.18s ease;
+}
+
+.form-group input,
+.form-group select {
+  height: 45px;
+
+  padding: 0 13px;
+}
+
+.form-group textarea {
+  min-height: 105px;
+
+  padding: 12px 13px;
+
+  resize: vertical;
+
+  line-height: 1.55;
+}
+
+/* =========================================================
+   HOVER
+========================================================= */
+
+.form-group input:hover,
+.form-group select:hover,
+.form-group textarea:hover {
+  border-color: #b9c4d6;
+}
+
+/* =========================================================
+   FOCUS
+========================================================= */
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: #6366f1;
+
+  background: #ffffff;
+
+  box-shadow:
+    0 0 0 3px rgba(99, 102, 241, 0.10),
+    0 4px 12px rgba(99, 102, 241, 0.06);
+}
+
+/* =========================================================
+   PLACEHOLDER
+========================================================= */
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+  color: #a1acbb;
+}
+
+/* =========================================================
+   DATE
+========================================================= */
+
+.form-group input[type="date"] {
+  color-scheme: light;
+}
+
+/* =========================================================
+   SELECT
+========================================================= */
+
+.form-group select {
+  cursor: pointer;
+  appearance: auto;
+}
+
+/* =========================================================
+   SMALL TEXT
+========================================================= */
+
+.form-group small,
+.profile-image-actions small {
+  color: #8b97a8;
+
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+/* =========================================================
+   PROFILE IMAGE
+========================================================= */
+
+.profile-image-section {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+
+  gap: 20px;
+
+  min-height: 130px;
+
+  padding: 18px;
+
+  overflow: hidden;
+
+  border: 1px dashed #c8d2e3;
+  border-radius: 15px;
+
+  background:
+    linear-gradient(
+      135deg,
+      #f8faff,
+      #f5f7ff
+    );
+
+  transition:
+    border-color 0.2s ease,
+    background 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.profile-image-section::after {
+  content: "";
+
+  position: absolute;
+
+  width: 150px;
+  height: 150px;
+
+  right: -70px;
+  top: -80px;
+
+  border-radius: 50%;
+
+  background: rgba(99, 102, 241, 0.06);
+
+  pointer-events: none;
+}
+
+.profile-image-section:hover {
+  border-color: #a5b4fc;
+
+  background: #f8f9ff;
+
+  box-shadow:
+    0 6px 18px rgba(79, 70, 229, 0.05);
+}
+
+/* =========================================================
+   IMAGE PREVIEW
+========================================================= */
+
+.profile-image-preview {
+  position: relative;
+  z-index: 1;
+
+  width: 102px;
+  height: 102px;
+
+  flex-shrink: 0;
+
+  overflow: hidden;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 3px solid #ffffff;
+  border-radius: 16px;
+
+  background:
+    linear-gradient(
+      135deg,
+      #eef2ff,
+      #e0e7ff
+    );
+
+  color: #6366f1;
+
+  font-size: 12px;
+  font-weight: 750;
+
+  box-shadow:
+    0 5px 15px rgba(15, 23, 42, 0.10),
+    0 0 0 1px #dbe2ef;
+}
+
+.profile-image-preview::before {
+  content: "";
+
+  position: absolute;
+  inset: 0;
+
+  border-radius: inherit;
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.25),
+      transparent 45%
+    );
+
+  pointer-events: none;
+}
+
+.profile-image-preview img {
+  position: relative;
+  z-index: 1;
+
+  width: 100%;
+  height: 100%;
+
+  display: block;
+
+  object-fit: cover;
+}
+
+/* =========================================================
+   PLACEHOLDER
+========================================================= */
+
+.profile-placeholder {
+  position: relative;
+  z-index: 2;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  height: 100%;
+
+  color: #6366f1;
+
+  font-size: 12px;
+  font-weight: 750;
+}
+
+/* =========================================================
+   IMAGE ACTIONS
+========================================================= */
+
+.profile-image-actions {
+  position: relative;
+  z-index: 2;
+
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+
+  gap: 8px;
+}
+
+/* =========================================================
+   UPLOAD BUTTON
+========================================================= */
+
+.upload-image-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  height: 40px;
+
+  padding: 0 17px;
+
+  border: 1px solid rgba(79, 70, 229, 0.15);
+  border-radius: 10px;
+
+  background:
+    linear-gradient(
+      135deg,
+      #6366f1,
+      #4f46e5
+    );
+
+  color: #ffffff;
+
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  box-shadow:
+    0 6px 14px rgba(79, 70, 229, 0.20);
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    filter 0.2s ease;
+}
+
+.upload-image-btn:hover {
+  transform: translateY(-1px);
+
+  filter: brightness(1.03);
+
+  box-shadow:
+    0 9px 18px rgba(79, 70, 229, 0.26);
+}
+
+.upload-image-btn:active {
+  transform: translateY(0);
+}
+
+/* =========================================================
+   EDIT PHOTO
+========================================================= */
+
+.edit-image-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  height: 40px;
+
+  padding: 0 17px;
+
+  border: 1px solid rgba(79, 70, 229, 0.15);
+  border-radius: 10px;
+
+  background: #ffffff;
+
+  color: #4f46e5;
+
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  box-shadow:
+    0 4px 12px rgba(79, 70, 229, 0.08);
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    background 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.edit-image-btn:hover {
+  transform: translateY(-1px);
+
+  background: #f8f9ff;
+
+  border-color: rgba(79, 70, 229, 0.25);
+
+  box-shadow:
+    0 7px 16px rgba(79, 70, 229, 0.14);
+}
+
+.edit-image-btn:active {
+  transform: translateY(0);
+}
+
+/* =========================================================
+   REMOVE PHOTO
+========================================================= */
+
+.remove-image-btn {
+  border: none;
+
+  background: transparent;
+
+  padding: 0;
+
+  color: #ef4444;
+
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition:
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.remove-image-btn:hover {
+  color: #dc2626;
+
+  transform: translateX(2px);
+}
+
+/* =========================================================
+   FORM ACTIONS
+========================================================= */
+
+.form-actions {
+  position: sticky;
+
+  bottom: 0;
+
+  z-index: 10;
+
+  display: flex;
+
+  justify-content: flex-end;
+  align-items: center;
+
+  gap: 12px;
+
+  margin-top: 2px;
+
+  padding: 16px 0 4px;
+
+  background:
+    linear-gradient(
+      to bottom,
+      rgba(246, 248, 252, 0),
+      rgba(246, 248, 252, 0.94) 25%,
+      rgba(246, 248, 252, 0.98)
+    );
+}
+
+/* =========================================================
+   CANCEL
+========================================================= */
+
+.cancel-btn {
+  height: 45px;
+
+  min-width: 110px;
+
+  padding: 0 20px;
+
+  border: 1px solid #d5dce7;
+  border-radius: 11px;
+
+  background: rgba(255, 255, 255, 0.95);
+
+  color: #475569;
+
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.cancel-btn:hover {
+  border-color: #c5cedc;
+
+  background: #ffffff;
+
+  color: #334155;
+
+  transform: translateY(-1px);
+
+  box-shadow:
+    0 5px 12px rgba(15, 23, 42, 0.06);
+}
+
+.cancel-btn:active {
+  transform: translateY(0);
+}
+
+.cancel-btn:disabled {
+  opacity: 0.65;
+
+  cursor: not-allowed;
+
+  transform: none;
+}
+
+/* =========================================================
+   SAVE
+========================================================= */
+
+.save-btn {
+  position: relative;
+
+  height: 45px;
+
+  min-width: 145px;
+
+  padding: 0 22px;
+
+  overflow: hidden;
+
+  border: none;
+  border-radius: 11px;
+
+  background:
+    linear-gradient(
+      135deg,
+      #6366f1 0%,
+      #4f46e5 50%,
+      #4338ca 100%
+    );
+
+  color: #ffffff;
+
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 750;
+
+  letter-spacing: 0.1px;
+
+  cursor: pointer;
+
+  box-shadow:
+    0 8px 18px rgba(79, 70, 229, 0.23);
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    filter 0.2s ease;
+}
+
+.save-btn::before {
+  content: "";
+
+  position: absolute;
+
+  top: 0;
+  left: -100%;
+
+  width: 60%;
+  height: 100%;
+
+  background:
+    linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 255, 255, 0.18),
+      transparent
+    );
+
+  transform: skewX(-20deg);
+
+  transition: left 0.55s ease;
+}
+
+.save-btn:hover::before {
+  left: 140%;
+}
+
+.save-btn:hover {
+  transform: translateY(-2px);
+
+  filter: brightness(1.03);
+
+  box-shadow:
+    0 11px 24px rgba(79, 70, 229, 0.30);
+}
+
+.save-btn:active {
+  transform: translateY(0);
+
+  box-shadow:
+    0 5px 12px rgba(79, 70, 229, 0.22);
+}
+
+.save-btn:disabled {
+  opacity: 0.65;
+
+  cursor: not-allowed;
+
+  transform: none;
+
+  box-shadow: none;
+}
+
+.save-btn:disabled::before {
+  display: none;
+}
+
+/* =========================================================
+   ACCESSIBILITY
+========================================================= */
+
+.upload-image-btn:focus-visible,
+.edit-image-btn:focus-visible,
+.remove-image-btn:focus-visible,
+.cancel-btn:focus-visible,
+.save-btn:focus-visible {
+  outline: 3px solid rgba(99, 102, 241, 0.22);
+  outline-offset: 3px;
+}
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 1100px) {
+  .public-registration-page {
+    padding: 28px 24px 55px;
+  }
+
+  .form-section {
+    padding: 24px;
+  }
+}
+
+@media (max-width: 800px) {
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .form-group.full-width {
+    grid-column: auto;
+  }
+
+  .registration-header {
+    padding: 24px;
+  }
+}
+
+@media (max-width: 650px) {
+  .public-registration-page {
+    padding: 20px 14px 42px;
+  }
+
+  .registration-header {
+    margin-bottom: 20px;
+
+    padding: 22px 20px;
+
+    border-radius: 16px;
+  }
+
+  .registration-header h1 {
+    font-size: 24px;
+  }
+
+  .registration-header p {
+    font-size: 12px;
+  }
+
+  .form-section {
+    padding: 20px 17px 22px;
+
+    border-radius: 15px;
+  }
+
+  .form-section h2 {
+    margin-bottom: 20px;
+
+    font-size: 16px;
+  }
+
+  .form-grid {
+    gap: 17px;
+  }
+
+  .profile-image-section {
+    align-items: flex-start;
+
+    gap: 15px;
+
+    padding: 14px;
+  }
+
+  .profile-image-preview {
+    width: 84px;
+    height: 84px;
+
+    border-radius: 13px;
+  }
+
+  .upload-image-btn,
+  .edit-image-btn {
+    height: 38px;
+
+    padding: 0 14px;
+  }
+
+  .form-actions {
+    position: static;
+
+    flex-direction: column-reverse;
+
+    align-items: stretch;
+
+    padding: 5px 0 10px;
+
+    background: transparent;
+  }
+
+  .cancel-btn,
+  .save-btn {
+    width: 100%;
+
+    min-width: 0;
+  }
+}
+
+@media (max-width: 420px) {
+  .public-registration-page {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+
+  .registration-header {
+    padding: 20px 16px;
+  }
+
+  .form-section {
+    padding: 18px 14px 20px;
+  }
+
+  .profile-image-section {
+    flex-direction: column;
+
+    align-items: flex-start;
+  }
+
+  .profile-image-preview {
+    width: 100px;
+    height: 100px;
+  }
+}
+
+/* =========================================================
+   REDUCED MOTION
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .form-section,
+  .upload-image-btn,
+  .edit-image-btn,
+  .remove-image-btn,
+  .cancel-btn,
+  .save-btn,
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    animation: none;
+    transition: none;
+  }
+}
