@@ -5,7 +5,8 @@ import { db } from "../firebase/firebase";
 import CropModal from "../components/CropModal";
 import "./PublicAttendanceStudentRegistration.css";
 
-const BACKEND_URL = "http://localhost:5000";
+const BACKEND_URL =
+  "https://japan-job-system-backend-production.up.railway.app";
 
 const INITIAL_FORM = {
   id: "",

@@ -16,6 +16,32 @@ import { db } from "../firebase/firebase";
 import CropModal from "../components/CropModal";
 import "./AttendanceStudentEdit.css";
 
+const BACKEND_URL =
+  "https://japan-job-system-backend-production.up.railway.app";
+
+// ==========================================
+// GET STUDENT PHOTO URL
+// ==========================================
+// Supabase URL → Railway Image Proxy
+// Local data:image → keep unchanged
+const getStudentPhotoUrl = (imageUrl) => {
+  if (!imageUrl) return "";
+
+  // Local cropped image
+  if (imageUrl.startsWith("data:image/")) {
+    return imageUrl;
+  }
+
+  // Supabase public image URL
+  if (imageUrl.startsWith("http")) {
+    return `${BACKEND_URL}/api/student-photo?url=${encodeURIComponent(
+      imageUrl
+    )}`;
+  }
+
+  return imageUrl;
+};
+
 function AttendanceStudentEdit() {
   const navigate = useNavigate();
   const { id } = useParams();
@@ -23,8 +49,215 @@ function AttendanceStudentEdit() {
   const [form, setForm] = useState(null);
   const [saving, setSaving] = useState(false);
 
+  const [savedProfileImage, setSavedProfileImage] =
+    useState("");
+
+  const [savedOriginalProfileImage, setSavedOriginalProfileImage] =
+    useState("");
+
   // Crop Modal
   const [cropImage, setCropImage] = useState(null);
+
+  // When selecting a NEW photo, keep the original
+  // separately until crop is confirmed.
+  const [pendingOriginalImage, setPendingOriginalImage] =
+    useState("");
+
+  // ==========================================
+  // DATA URL → BLOB
+  // ==========================================
+  const dataUrlToBlob = async (dataUrl) => {
+    const response = await fetch(dataUrl);
+
+    if (!response.ok) {
+      throw new Error(
+        "Failed to prepare image for upload."
+      );
+    }
+
+    return await response.blob();
+  };
+
+  // ==========================================
+  // UPLOAD IMAGE TO SUPABASE
+  // ==========================================
+  const uploadImageToBackend = async (
+    imageData,
+    label
+  ) => {
+    if (!imageData) return "";
+
+    // Already a Supabase/public URL
+    if (
+      typeof imageData === "string" &&
+      imageData.startsWith("http")
+    ) {
+      return imageData;
+    }
+
+    // Only upload data URLs
+    if (
+      typeof imageData !== "string" ||
+      !imageData.startsWith("data:image/")
+    ) {
+      throw new Error(
+        `Invalid ${label} image data.`
+      );
+    }
+
+    const blob = await dataUrlToBlob(imageData);
+
+    const formData = new FormData();
+
+    formData.append(
+      "image",
+      blob,
+      `${label}.jpg`
+    );
+
+    const response = await fetch(
+      `${BACKEND_URL}/api/upload`,
+      {
+        method: "POST",
+        body: formData,
+      }
+    );
+
+    let data;
+
+    try {
+      data = await response.json();
+    } catch {
+      throw new Error(
+        "Backend returned an invalid response."
+      );
+    }
+
+    if (!response.ok || !data.success) {
+      throw new Error(
+        data?.message ||
+          `Failed to upload ${label} image.`
+      );
+    }
+
+    if (!data.url) {
+      throw new Error(
+        `Backend did not return a URL for ${label} image.`
+      );
+    }
+
+    console.log(
+      `✅ ${label} image uploaded:`,
+      data.url
+    );
+
+    return data.url;
+  };
+
+  // ==========================================
+  // DELETE IMAGES FROM SUPABASE
+  // ==========================================
+  const deleteImagesFromBackend = async (urls) => {
+    const validUrls = [
+      ...new Set(
+        urls.filter(
+          (url) =>
+            typeof url === "string" &&
+            url.trim() !== "" &&
+            url.startsWith("http")
+        )
+      ),
+    ];
+
+    if (validUrls.length === 0) {
+      console.log(
+        "🟡 No old images to delete."
+      );
+
+      return true;
+    }
+
+    console.log(
+      "================================="
+    );
+
+    console.log(
+      "🗑️ OLD SUPABASE IMAGES TO DELETE:"
+    );
+
+    console.log(validUrls);
+
+    try {
+      const response = await fetch(
+        `${BACKEND_URL}/api/delete-images`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            urls: validUrls,
+          }),
+        }
+      );
+
+      console.log(
+        "Delete API status:",
+        response.status
+      );
+
+      const text = await response.text();
+
+      console.log(
+        "Delete API raw response:",
+        text
+      );
+
+      let result;
+
+      try {
+        result = JSON.parse(text);
+      } catch {
+        console.error(
+          "❌ Delete API did not return JSON."
+        );
+
+        return false;
+      }
+
+      console.log(
+        "Delete API result:",
+        result
+      );
+
+      if (!response.ok || !result.success) {
+        console.error(
+          "❌ Supabase delete failed:",
+          result
+        );
+
+        return false;
+      }
+
+      console.log(
+        "✅ Supabase delete API completed."
+      );
+
+      console.log(
+        "Deleted files returned by Supabase:",
+        result.deleted
+      );
+
+      return true;
+    } catch (error) {
+      console.error(
+        "❌ Delete request error:",
+        error
+      );
+
+      return false;
+    }
+  };
 
   // ==========================================
   // LOAD STUDENT FROM FIREBASE
@@ -32,10 +265,22 @@ function AttendanceStudentEdit() {
   useEffect(() => {
     const loadStudent = async () => {
       try {
-        console.log("=================================");
-        console.log("Loading attendance student for edit...");
-        console.log("Collection: attendanceStudents");
-        console.log("Student ID:", id);
+        console.log(
+          "================================="
+        );
+
+        console.log(
+          "Loading attendance student for edit..."
+        );
+
+        console.log(
+          "Collection: attendanceStudents"
+        );
+
+        console.log(
+          "Student ID:",
+          id
+        );
 
         const studentRef = doc(
           db,
@@ -43,14 +288,20 @@ function AttendanceStudentEdit() {
           String(id)
         );
 
-        const studentSnap = await getDoc(studentRef);
+        const studentSnap = await getDoc(
+          studentRef
+        );
 
         if (!studentSnap.exists()) {
-          console.error("Student not found in Firebase.");
+          console.error(
+            "Student not found in Firebase."
+          );
 
           alert("Student not found.");
 
-          navigate("/attendance/students-management");
+          navigate(
+            "/attendance/students-management"
+          );
 
           return;
         }
@@ -65,38 +316,89 @@ function AttendanceStudentEdit() {
           student
         );
 
+        // ==========================================
+        // IMAGE URLS FROM FIREBASE
+        // ==========================================
+        const profileImage =
+          student.profileImage || "";
+
+        const originalProfileImage =
+          student.originalProfileImage ||
+          student.profileImage ||
+          "";
+
+        console.log(
+          "🔥 FIREBASE profileImage:",
+          student.profileImage
+        );
+
+        console.log(
+          "🔥 FIREBASE originalProfileImage:",
+          student.originalProfileImage
+        );
+
+        console.log(
+          "🔥 FINAL profileImage:",
+          profileImage
+        );
+
+        console.log(
+          "🔥 FINAL originalProfileImage:",
+          originalProfileImage
+        );
+
+        setSavedProfileImage(
+          profileImage
+        );
+
+        setSavedOriginalProfileImage(
+          originalProfileImage
+        );
+
         setForm({
           id: student.id || "",
+
           name: student.name || "",
-          furigana: student.furigana || "",
-          nickname: student.nickname || "",
 
-          profileImage: student.profileImage || "",
+          furigana:
+            student.furigana || "",
 
-          // Keep original image separately.
-          // For old students that do not have
-          // originalProfileImage, use profileImage
-          // as fallback.
-          originalProfileImage:
-            student.originalProfileImage ||
-            student.profileImage ||
-            "",
+          nickname:
+            student.nickname || "",
 
-          dateOfBirth: student.dateOfBirth || "",
-          gender: student.gender || "",
-          nationality: student.nationality || "",
+          profileImage,
 
-          phone: student.phone || "",
-          email: student.email || "",
-          address: student.address || "",
+          originalProfileImage,
 
-          className: student.className || "",
-          jlptLevel: student.jlptLevel || "",
+          dateOfBirth:
+            student.dateOfBirth || "",
+
+          gender:
+            student.gender || "",
+
+          nationality:
+            student.nationality || "",
+
+          phone:
+            student.phone || "",
+
+          email:
+            student.email || "",
+
+          address:
+            student.address || "",
+
+          className:
+            student.className || "",
+
+          jlptLevel:
+            student.jlptLevel || "",
 
           enrollmentDate:
             student.enrollmentDate || "",
 
-          status: student.status || "Active",
+          status:
+            student.status || "Active",
 
           guardianName:
             student.guardianName || "",
@@ -107,7 +409,8 @@ function AttendanceStudentEdit() {
           emergencyContact:
             student.emergencyContact || "",
 
-          notes: student.notes || "",
+          notes:
+            student.notes || "",
         });
       } catch (error) {
         console.error(
@@ -163,55 +466,125 @@ function AttendanceStudentEdit() {
     if (!file) return;
 
     if (!file.type.startsWith("image/")) {
-      alert("Please select an image file.");
+      alert(
+        "Please select an image file."
+      );
+
       return;
     }
 
     if (file.size > 5 * 1024 * 1024) {
-      alert("Image size must be less than 5MB.");
+      alert(
+        "Image size must be less than 5MB."
+      );
+
       return;
     }
 
     const reader = new FileReader();
 
     reader.onload = () => {
-      const originalImage = reader.result;
+      const originalImage =
+        reader.result;
 
-      // Save the newly selected original image
-      setForm((prev) => ({
-        ...prev,
-        originalProfileImage: originalImage,
-      }));
+      console.log(
+        "🆕 New original image selected."
+      );
 
-      // Open crop modal with original image
-      setCropImage(originalImage);
+      setPendingOriginalImage(
+        originalImage
+      );
+
+      setCropImage(
+        originalImage
+      );
+    };
+
+    reader.onerror = () => {
+      alert(
+        "Failed to read the selected image."
+      );
     };
 
     reader.readAsDataURL(file);
 
-    // Allow selecting the same image again
+    // Allow selecting the same file again
     e.target.value = "";
   };
 
   // ==========================================
-  // EDIT PHOTO
+  // EDIT EXISTING PHOTO
   // ==========================================
   const handleEditImage = () => {
-    if (!form.originalProfileImage) return;
+    if (!form.originalProfileImage) {
+      alert(
+        "Original photo is not available."
+      );
 
-    // Always edit from the ORIGINAL image
-    // instead of the already cropped image.
-    setCropImage(form.originalProfileImage);
+      return;
+    }
+
+    console.log(
+      "✏️ Editing from ORIGINAL image:",
+      form.originalProfileImage
+    );
+
+    // Existing photo edit:
+    // Do NOT replace original image.
+    setPendingOriginalImage("");
+
+    // Always crop from ORIGINAL.
+    // Use Railway proxy for Supabase image.
+    setCropImage(
+      getStudentPhotoUrl(
+        form.originalProfileImage
+      )
+    );
   };
 
   // ==========================================
   // CROP CONFIRM
   // ==========================================
-  const handleCropConfirm = (croppedImage) => {
+  const handleCropConfirm = (
+    croppedImage
+  ) => {
+    if (!croppedImage) {
+      alert(
+        "Failed to create cropped image."
+      );
+
+      return;
+    }
+
     setForm((prev) => ({
       ...prev,
+
+      // New cropped image
       profileImage: croppedImage,
+
+      // New original only when selecting
+      // a completely new photo.
+      originalProfileImage:
+        pendingOriginalImage ||
+        prev.originalProfileImage ||
+        "",
     }));
+
+    console.log(
+      "✅ Crop confirmed."
+    );
+
+    if (pendingOriginalImage) {
+      console.log(
+        "✅ New original image saved temporarily."
+      );
+    } else {
+      console.log(
+        "✅ Existing original image kept."
+      );
+    }
+
+    setPendingOriginalImage("");
 
     setCropImage(null);
   };
@@ -220,6 +593,14 @@ function AttendanceStudentEdit() {
   // CROP CANCEL
   // ==========================================
   const handleCropCancel = () => {
+    console.log(
+      "Crop cancelled."
+    );
+
+    // If a new photo was selected but
+    // cropping was cancelled, keep old photo.
+    setPendingOriginalImage("");
+
     setCropImage(null);
   };
 
@@ -227,18 +608,30 @@ function AttendanceStudentEdit() {
   // REMOVE PHOTO
   // ==========================================
   const handleRemoveImage = () => {
+    const confirmed = window.confirm(
+      "Are you sure you want to remove this photo?"
+    );
+
+    if (!confirmed) return;
+
     setForm((prev) => ({
       ...prev,
+
       profileImage: "",
+      originalProfileImage: "",
     }));
+
+    setPendingOriginalImage("");
+
+    setCropImage(null);
   };
 
   // ==========================================
   // RUN BATCH OPERATIONS
-  // Firestore batch limit = 500
-  // We use 450 for safety.
   // ==========================================
-  const runBatchOperations = async (operations) => {
+  const runBatchOperations = async (
+    operations
+  ) => {
     const BATCH_LIMIT = 450;
 
     for (
@@ -246,10 +639,11 @@ function AttendanceStudentEdit() {
       start < operations.length;
       start += BATCH_LIMIT
     ) {
-      const chunk = operations.slice(
-        start,
-        start + BATCH_LIMIT
-      );
+      const chunk =
+        operations.slice(
+          start,
+          start + BATCH_LIMIT
+        );
 
       const batch = writeBatch(db);
 
@@ -269,7 +663,9 @@ function AttendanceStudentEdit() {
         }
 
         if (operation.type === "delete") {
-          batch.delete(operation.ref);
+          batch.delete(
+            operation.ref
+          );
         }
       });
 
@@ -292,23 +688,35 @@ function AttendanceStudentEdit() {
     e.preventDefault();
 
     if (!form.name.trim()) {
-      alert("Please enter Student Name.");
+      alert(
+        "Please enter Student Name."
+      );
+
       return;
     }
 
     if (!form.className.trim()) {
-      alert("Please enter Class.");
+      alert(
+        "Please enter Class."
+      );
+
       return;
     }
 
-    const oldId = String(id).trim();
-    const newId = String(form.id || "").trim();
+    const oldId =
+      String(id).trim();
+
+    const newId =
+      String(form.id || "").trim();
 
     // ==========================================
     // VALIDATE STUDENT ID
     // ==========================================
     if (!newId) {
-      alert("Please enter Student ID.");
+      alert(
+        "Please enter Student ID."
+      );
+
       return;
     }
 
@@ -316,29 +724,55 @@ function AttendanceStudentEdit() {
       alert(
         "Student ID cannot contain '/'."
       );
+
       return;
     }
+
+    // ==========================================
+    // KEEP OLD SUPABASE IMAGE URLS
+    // ==========================================
+    const oldProfileImageUrl =
+      savedProfileImage || "";
+
+    const oldOriginalProfileImageUrl =
+      savedOriginalProfileImage || "";
 
     try {
       setSaving(true);
 
-      console.log("=================================");
-      console.log("Updating attendance student...");
-      console.log("Old Student ID:", oldId);
-      console.log("New Student ID:", newId);
+      console.log(
+        "================================="
+      );
+
+      console.log(
+        "Updating attendance student..."
+      );
+
+      console.log(
+        "Old Student ID:",
+        oldId
+      );
+
+      console.log(
+        "New Student ID:",
+        newId
+      );
 
       // ==========================================
       // CHECK DUPLICATE ID
       // ==========================================
       if (oldId !== newId) {
-        const newStudentRef = doc(
-          db,
-          "attendanceStudents",
-          newId
-        );
+        const newStudentRef =
+          doc(
+            db,
+            "attendanceStudents",
+            newId
+          );
 
         const newStudentSnap =
-          await getDoc(newStudentRef);
+          await getDoc(
+            newStudentRef
+          );
 
         if (newStudentSnap.exists()) {
           alert(
@@ -346,9 +780,82 @@ function AttendanceStudentEdit() {
           );
 
           setSaving(false);
+
           return;
         }
       }
+
+      // ==========================================
+      // IMAGE PREPARATION
+      // ==========================================
+      console.log(
+        "================================="
+      );
+
+      console.log(
+        "Preparing profile image..."
+      );
+
+      let profileImageUrl =
+        form.profileImage || "";
+
+      let originalProfileImageUrl =
+        form.originalProfileImage ||
+        "";
+
+      // ==========================================
+      // NEW CROPPED PROFILE IMAGE
+      // ==========================================
+      if (
+        profileImageUrl &&
+        profileImageUrl.startsWith(
+          "data:image/"
+        )
+      ) {
+        console.log(
+          "⬆️ Uploading NEW cropped profile image..."
+        );
+
+        profileImageUrl =
+          await uploadImageToBackend(
+            profileImageUrl,
+            "profile"
+          );
+      }
+
+      // ==========================================
+      // NEW ORIGINAL IMAGE
+      // ==========================================
+      if (
+        originalProfileImageUrl &&
+        originalProfileImageUrl.startsWith(
+          "data:image/"
+        )
+      ) {
+        console.log(
+          "⬆️ Uploading NEW original profile image..."
+        );
+
+        originalProfileImageUrl =
+          await uploadImageToBackend(
+            originalProfileImageUrl,
+            "original"
+          );
+      }
+
+      console.log(
+        "================================="
+      );
+
+      console.log(
+        "Final profile image URL:",
+        profileImageUrl
+      );
+
+      console.log(
+        "Final original image URL:",
+        originalProfileImageUrl
+      );
 
       // ==========================================
       // STUDENT DATA
@@ -356,18 +863,20 @@ function AttendanceStudentEdit() {
       const updatedStudent = {
         id: newId,
 
-        name: form.name.trim(),
-        furigana: form.furigana.trim(),
-        nickname: form.nickname.trim(),
+        name:
+          form.name.trim(),
+
+        furigana:
+          form.furigana.trim(),
+
+        nickname:
+          form.nickname.trim(),
 
         profileImage:
-          form.profileImage || "",
+          profileImageUrl || "",
 
-        // Keep the ORIGINAL image separately
-        // so Edit Photo can always start
-        // from the original image.
         originalProfileImage:
-          form.originalProfileImage || "",
+          originalProfileImageUrl || "",
 
         dateOfBirth:
           form.dateOfBirth || "",
@@ -421,47 +930,168 @@ function AttendanceStudentEdit() {
       );
 
       // ==========================================
+      // DETERMINE OLD IMAGES TO DELETE
+      // ==========================================
+      const imagesToDelete = [];
+
+      // ------------------------------------------
+      // OLD CROPPED IMAGE
+      // ------------------------------------------
+      if (
+        oldProfileImageUrl &&
+        oldProfileImageUrl.startsWith("http") &&
+        oldProfileImageUrl !== profileImageUrl
+      ) {
+        imagesToDelete.push(
+          oldProfileImageUrl
+        );
+
+        console.log(
+          "🗑️ Old cropped image scheduled for deletion:",
+          oldProfileImageUrl
+        );
+      }
+
+      // ------------------------------------------
+      // OLD ORIGINAL IMAGE
+      // ------------------------------------------
+      if (
+        oldOriginalProfileImageUrl &&
+        oldOriginalProfileImageUrl.startsWith(
+          "http"
+        ) &&
+        oldOriginalProfileImageUrl !==
+          originalProfileImageUrl
+      ) {
+        imagesToDelete.push(
+          oldOriginalProfileImageUrl
+        );
+
+        console.log(
+          "🗑️ Old original image scheduled for deletion:",
+          oldOriginalProfileImageUrl
+        );
+      }
+
+      const uniqueImagesToDelete = [
+        ...new Set(imagesToDelete),
+      ];
+
+      console.log(
+        "================================="
+      );
+
+      console.log(
+        "🔎 SAVED OLD PROFILE IMAGE:",
+        savedProfileImage
+      );
+
+      console.log(
+        "🔎 SAVED OLD ORIGINAL IMAGE:",
+        savedOriginalProfileImage
+      );
+
+      console.log(
+        "🆕 NEW PROFILE IMAGE:",
+        profileImageUrl
+      );
+
+      console.log(
+        "🆕 NEW ORIGINAL IMAGE:",
+        originalProfileImageUrl
+      );
+
+      console.log(
+        "🗑️ IMAGES TO DELETE:",
+        uniqueImagesToDelete
+      );
+
+      // ==========================================
       // CASE 1:
       // ID DID NOT CHANGE
       // ==========================================
       if (oldId === newId) {
-        const studentRef = doc(
-          db,
-          "attendanceStudents",
-          oldId
-        );
+        const studentRef =
+          doc(
+            db,
+            "attendanceStudents",
+            oldId
+          );
 
-        const publicStudentRef = doc(
-          db,
-          "attendancePublicStudents",
-          oldId
-        );
+        const publicStudentRef =
+          doc(
+            db,
+            "attendancePublicStudents",
+            oldId
+          );
 
-        const batch = writeBatch(db);
+        const batch =
+          writeBatch(db);
 
-        // Update full student information
+        // Update full student
         batch.update(
           studentRef,
           updatedStudent
         );
 
-        // Update public-safe student information
-        batch.set(publicStudentRef, {
-          id: newId,
-          name: updatedStudent.name,
-          className:
-            updatedStudent.className,
-          status:
-            updatedStudent.status,
-        });
+        // Update public student
+        batch.set(
+          publicStudentRef,
+          {
+            id: newId,
 
+            name:
+              updatedStudent.name,
+
+            className:
+              updatedStudent.className,
+
+            status:
+              updatedStudent.status,
+          }
+        );
+
+        // ==========================================
+        // FIREBASE FIRST
+        // ==========================================
         await batch.commit();
 
         console.log(
           "✅ Student information updated successfully."
         );
 
-        // Update local cache
+        // ==========================================
+        // SUPABASE SECOND
+        // ==========================================
+        if (
+          uniqueImagesToDelete.length > 0
+        ) {
+          const deleteSuccess =
+            await deleteImagesFromBackend(
+              uniqueImagesToDelete
+            );
+
+          if (!deleteSuccess) {
+            console.warn(
+              "⚠️ Firebase was updated, but some old Supabase image(s) could not be deleted."
+            );
+          }
+        }
+
+        // ==========================================
+        // UPDATE SAVED IMAGE STATE
+        // ==========================================
+        setSavedProfileImage(
+          profileImageUrl
+        );
+
+        setSavedOriginalProfileImage(
+          originalProfileImageUrl
+        );
+
+        // ==========================================
+        // UPDATE LOCAL CACHE
+        // ==========================================
         try {
           const savedStudents =
             JSON.parse(
@@ -473,14 +1103,17 @@ function AttendanceStudentEdit() {
           const updatedStudents =
             savedStudents.map(
               (student) =>
-                String(student.id) === oldId
+                String(student.id) ===
+                oldId
                   ? updatedStudent
                   : student
             );
 
           localStorage.setItem(
             "attendanceStudents",
-            JSON.stringify(updatedStudents)
+            JSON.stringify(
+              updatedStudents
+            )
           );
         } catch (localError) {
           console.warn(
@@ -504,7 +1137,6 @@ function AttendanceStudentEdit() {
       // CASE 2:
       // ID CHANGED
       // ==========================================
-
       console.log(
         "🔄 Student ID changed."
       );
@@ -516,32 +1148,36 @@ function AttendanceStudentEdit() {
       // ==========================================
       // OLD / NEW STUDENT REFERENCES
       // ==========================================
-      const oldStudentRef = doc(
-        db,
-        "attendanceStudents",
-        oldId
-      );
+      const oldStudentRef =
+        doc(
+          db,
+          "attendanceStudents",
+          oldId
+        );
 
-      const newStudentRef = doc(
-        db,
-        "attendanceStudents",
-        newId
-      );
+      const newStudentRef =
+        doc(
+          db,
+          "attendanceStudents",
+          newId
+        );
 
       // ==========================================
       // PUBLIC STUDENT REFERENCES
       // ==========================================
-      const oldPublicStudentRef = doc(
-        db,
-        "attendancePublicStudents",
-        oldId
-      );
+      const oldPublicStudentRef =
+        doc(
+          db,
+          "attendancePublicStudents",
+          oldId
+        );
 
-      const newPublicStudentRef = doc(
-        db,
-        "attendancePublicStudents",
-        newId
-      );
+      const newPublicStudentRef =
+        doc(
+          db,
+          "attendancePublicStudents",
+          newId
+        );
 
       // ==========================================
       // LOAD ATTENDANCE RECORDS
@@ -550,17 +1186,23 @@ function AttendanceStudentEdit() {
         "Loading attendance records..."
       );
 
-      const attendanceQuery = query(
-        collection(db, "attendance"),
-        where(
-          "studentId",
-          "==",
-          oldId
-        )
-      );
+      const attendanceQuery =
+        query(
+          collection(
+            db,
+            "attendance"
+          ),
+          where(
+            "studentId",
+            "==",
+            oldId
+          )
+        );
 
       const attendanceSnapshot =
-        await getDocs(attendanceQuery);
+        await getDocs(
+          attendanceQuery
+        );
 
       console.log(
         `Attendance records found: ${attendanceSnapshot.size}`
@@ -573,17 +1215,23 @@ function AttendanceStudentEdit() {
         "Loading teacher reviews..."
       );
 
-      const reviewsQuery = query(
-        collection(db, "teacherReviews"),
-        where(
-          "studentId",
-          "==",
-          oldId
-        )
-      );
+      const reviewsQuery =
+        query(
+          collection(
+            db,
+            "teacherReviews"
+          ),
+          where(
+            "studentId",
+            "==",
+            oldId
+          )
+        );
 
       const reviewsSnapshot =
-        await getDocs(reviewsQuery);
+        await getDocs(
+          reviewsQuery
+        );
 
       console.log(
         `Teacher reviews found: ${reviewsSnapshot.size}`
@@ -599,7 +1247,9 @@ function AttendanceStudentEdit() {
       // ==========================================
       operations.push({
         type: "set",
+
         ref: newStudentRef,
+
         data: updatedStudent,
       });
 
@@ -608,25 +1258,33 @@ function AttendanceStudentEdit() {
       // ==========================================
       operations.push({
         type: "set",
+
         ref: newPublicStudentRef,
+
         data: {
           id: newId,
-          name: updatedStudent.name,
+
+          name:
+            updatedStudent.name,
+
           className:
             updatedStudent.className,
+
           status:
             updatedStudent.status,
         },
       });
 
       // ==========================================
-      // 3. UPDATE ATTENDANCE studentId
+      // 3. UPDATE ATTENDANCE
       // ==========================================
       attendanceSnapshot.docs.forEach(
         (attendanceDoc) => {
           operations.push({
             type: "update",
+
             ref: attendanceDoc.ref,
+
             data: {
               studentId: newId,
             },
@@ -635,13 +1293,15 @@ function AttendanceStudentEdit() {
       );
 
       // ==========================================
-      // 4. UPDATE TEACHER REVIEW studentId
+      // 4. UPDATE TEACHER REVIEWS
       // ==========================================
       reviewsSnapshot.docs.forEach(
         (reviewDoc) => {
           operations.push({
             type: "update",
+
             ref: reviewDoc.ref,
+
             data: {
               studentId: newId,
             },
@@ -650,18 +1310,20 @@ function AttendanceStudentEdit() {
       );
 
       // ==========================================
-      // 5. DELETE OLD PUBLIC STUDENT DOCUMENT
+      // 5. DELETE OLD PUBLIC STUDENT
       // ==========================================
       operations.push({
         type: "delete",
+
         ref: oldPublicStudentRef,
       });
 
       // ==========================================
-      // 6. DELETE OLD STUDENT DOCUMENT
+      // 6. DELETE OLD STUDENT
       // ==========================================
       operations.push({
         type: "delete",
+
         ref: oldStudentRef,
       });
 
@@ -681,6 +1343,24 @@ function AttendanceStudentEdit() {
       );
 
       // ==========================================
+      // DELETE OLD SUPABASE IMAGES
+      // ==========================================
+      if (
+        uniqueImagesToDelete.length > 0
+      ) {
+        const deleteSuccess =
+          await deleteImagesFromBackend(
+            uniqueImagesToDelete
+          );
+
+        if (!deleteSuccess) {
+          console.warn(
+            "⚠️ Firebase migration succeeded, but some old Supabase image(s) could not be deleted."
+          );
+        }
+      }
+
+      // ==========================================
       // UPDATE LOCAL STUDENT CACHE
       // ==========================================
       try {
@@ -694,14 +1374,17 @@ function AttendanceStudentEdit() {
         const updatedStudents =
           savedStudents.map(
             (student) =>
-              String(student.id) === oldId
+              String(student.id) ===
+              oldId
                 ? updatedStudent
                 : student
           );
 
         localStorage.setItem(
           "attendanceStudents",
-          JSON.stringify(updatedStudents)
+          JSON.stringify(
+            updatedStudents
+          )
         );
       } catch (localError) {
         console.warn(
@@ -724,11 +1407,13 @@ function AttendanceStudentEdit() {
         const updatedAttendance =
           savedAttendance.map(
             (record) =>
-              String(record.studentId) ===
-              oldId
+              String(
+                record.studentId
+              ) === oldId
                 ? {
                     ...record,
-                    studentId: newId,
+                    studentId:
+                      newId,
                   }
                 : record
           );
@@ -760,11 +1445,13 @@ function AttendanceStudentEdit() {
         const updatedReviews =
           savedReviews.map(
             (review) =>
-              String(review.studentId) ===
-              oldId
+              String(
+                review.studentId
+              ) === oldId
                 ? {
                     ...review,
-                    studentId: newId,
+                    studentId:
+                      newId,
                   }
                 : review
           );
@@ -862,7 +1549,9 @@ function AttendanceStudentEdit() {
             ← Back to Student List
           </button>
 
-          <h1>Edit Student</h1>
+          <h1>
+            Edit Student
+          </h1>
 
           <p>
             Update student information and attendance details.
@@ -883,7 +1572,9 @@ function AttendanceStudentEdit() {
 
           <div className="attendance-edit-section-header">
 
-            <h2>Personal Information</h2>
+            <h2>
+              Personal Information
+            </h2>
 
             <p>
               Basic information about the student
@@ -1047,10 +1738,78 @@ function AttendanceStudentEdit() {
 
                 <div className="attendance-profile-preview">
 
-                  {form.profileImage ? (
+                  {form.profileImage ||
+                  form.originalProfileImage ? (
                     <img
-                      src={form.profileImage}
+                      src={getStudentPhotoUrl(
+                        form.profileImage ||
+                          form.originalProfileImage
+                      )}
                       alt="Profile Preview"
+                      referrerPolicy="no-referrer"
+                      style={{
+                        display: "block",
+                        width: "100%",
+                        height: "100%",
+                        minWidth: "100%",
+                        minHeight: "100%",
+                        objectFit: "cover",
+                      }}
+                      onLoad={(e) => {
+                        e.currentTarget.style.display =
+                          "block";
+
+                        console.log(
+                          "✅ PROFILE IMAGE LOADED:",
+                          e.currentTarget.src
+                        );
+                      }}
+                      onError={(e) => {
+                        const original =
+                          form.originalProfileImage ||
+                          "";
+
+                        const currentSrc =
+                          e.currentTarget.src;
+
+                        const originalProxyUrl =
+                          getStudentPhotoUrl(
+                            original
+                          );
+
+                        console.error(
+                          "❌ PROFILE IMAGE LOAD ERROR:",
+                          currentSrc
+                        );
+
+                        // If cropped image fails,
+                        // automatically try original image
+                        // through Railway proxy.
+                        if (
+                          original &&
+                          currentSrc !==
+                            originalProxyUrl &&
+                          !e.currentTarget.dataset
+                            .fallbackAttempted
+                        ) {
+                          console.log(
+                            "🔄 Trying ORIGINAL profile image through proxy..."
+                          );
+
+                          e.currentTarget.dataset.fallbackAttempted =
+                            "true";
+
+                          e.currentTarget.src =
+                            originalProxyUrl;
+
+                          return;
+                        }
+
+                        console.error(
+                          "❌ ORIGINAL PROFILE IMAGE ALSO FAILED:",
+                          original
+                        );
+                      }}
                     />
                   ) : (
                     <span>
@@ -1073,7 +1832,9 @@ function AttendanceStudentEdit() {
                     id="editProfileImageUpload"
                     type="file"
                     accept="image/*"
-                    onChange={handleImageChange}
+                    onChange={
+                      handleImageChange
+                    }
                     hidden
                   />
 
@@ -1088,7 +1849,9 @@ function AttendanceStudentEdit() {
                       <button
                         type="button"
                         className="attendance-profile-edit-button"
-                        onClick={handleEditImage}
+                        onClick={
+                          handleEditImage
+                        }
                       >
                         Edit Photo
                       </button>
@@ -1100,7 +1863,9 @@ function AttendanceStudentEdit() {
                     <button
                       type="button"
                       className="attendance-profile-remove-button"
-                      onClick={handleRemoveImage}
+                      onClick={
+                        handleRemoveImage
+                      }
                     >
                       Remove Photo
                     </button>
@@ -1269,7 +2034,9 @@ function AttendanceStudentEdit() {
               <input
                 type="date"
                 name="enrollmentDate"
-                value={form.enrollmentDate}
+                value={
+                  form.enrollmentDate
+                }
                 onChange={handleChange}
               />
 
@@ -1330,7 +2097,9 @@ function AttendanceStudentEdit() {
               <input
                 type="text"
                 name="guardianName"
-                value={form.guardianName}
+                value={
+                  form.guardianName
+                }
                 onChange={handleChange}
                 placeholder="Guardian name"
               />
@@ -1346,7 +2115,9 @@ function AttendanceStudentEdit() {
               <input
                 type="text"
                 name="guardianPhone"
-                value={form.guardianPhone}
+                value={
+                  form.guardianPhone
+                }
                 onChange={handleChange}
                 placeholder="Guardian phone"
               />
@@ -1362,7 +2133,9 @@ function AttendanceStudentEdit() {
               <input
                 type="text"
                 name="emergencyContact"
-                value={form.emergencyContact}
+                value={
+                  form.emergencyContact
+                }
                 onChange={handleChange}
                 placeholder="Emergency contact"
               />
@@ -1442,8 +2215,12 @@ function AttendanceStudentEdit() {
       {cropImage && (
         <CropModal
           image={cropImage}
-          onCancel={handleCropCancel}
-          onConfirm={handleCropConfirm}
+          onCancel={
+            handleCropCancel
+          }
+          onConfirm={
+            handleCropConfirm
+          }
         />
       )}
 

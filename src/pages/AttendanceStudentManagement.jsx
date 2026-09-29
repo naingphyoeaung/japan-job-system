@@ -274,76 +274,125 @@ function AttendanceStudentManagement() {
   // ==========================================
   // DELETE STUDENT
   // ==========================================
-  const deleteStudent = async (studentId) => {
-    const student = students.find(
-      (item) => item.id === studentId
+ const deleteStudent = async (studentId) => {
+  const student = students.find(
+    (item) => item.id === studentId
+  );
+
+  if (!student) return;
+
+  const confirmed = window.confirm(
+    `Delete ${student.name || student.id}?`
+  );
+
+  if (!confirmed) return;
+
+  try {
+    console.log(
+      "Deleting student from Firebase:",
+      studentId
     );
 
-    if (!student) return;
+    // ------------------------------------------
+    // 1. DELETE FIREBASE DATA
+    // ------------------------------------------
+    const batch = writeBatch(db);
 
-    const confirmed = window.confirm(
-      `Delete ${student.name || student.id}?`
+    batch.delete(
+      doc(
+        db,
+        "attendanceStudents",
+        String(studentId)
+      )
     );
 
-    if (!confirmed) return;
+    batch.delete(
+      doc(
+        db,
+        "attendancePublicStudents",
+        String(studentId)
+      )
+    );
 
-    try {
-      console.log(
-        "Deleting student from Firebase:",
-        studentId
-      );
+    await batch.commit();
 
-      const batch = writeBatch(db);
+    console.log(
+      "Student deleted from Firebase successfully."
+    );
 
-      batch.delete(
-        doc(
-          db,
-          "attendanceStudents",
-          String(studentId)
-        )
-      );
+    // ------------------------------------------
+    // 2. DELETE SUPABASE PHOTOS
+    // ------------------------------------------
+    const imageUrls = [
+      student.profileImage,
+      student.originalProfileImage,
+    ].filter(Boolean);
 
-      batch.delete(
-        doc(
-          db,
-          "attendancePublicStudents",
-          String(studentId)
-        )
-      );
+    if (imageUrls.length > 0) {
+      try {
+        const response = await fetch(
+          "https://japan-job-system-backend-production.up.railway.app/api/delete-images",
+          {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify({
+              urls: imageUrls,
+            }),
+          }
+        );
 
-      await batch.commit();
+        const result = await response.json();
 
-      setStudents((currentStudents) =>
-        currentStudents.filter(
-          (item) => item.id !== studentId
-        )
-      );
-
-      console.log(
-        "Student deleted from Firebase successfully."
-      );
-
-      alert("Student deleted successfully.");
-    } catch (error) {
-      console.error(
-        "Failed to delete student from Firebase:"
-      );
-      console.error("Error code:", error?.code);
-      console.error(
-        "Error message:",
-        error?.message
-      );
-      console.error(error);
-
-      alert(
-        `Failed to delete student.\n\n${
-          error?.message ||
-          "Unknown Firebase error"
-        }`
-      );
+        if (!response.ok || !result.success) {
+          console.error(
+            "Failed to delete student photos from Supabase:",
+            result
+          );
+        } else {
+          console.log(
+            "Student photos deleted from Supabase:",
+            result.deleted
+          );
+        }
+      } catch (imageError) {
+        console.error(
+          "Supabase photo deletion request failed:",
+          imageError
+        );
+      }
     }
-  };
 
+    // ------------------------------------------
+    // 3. UPDATE UI
+    // ------------------------------------------
+    setStudents((currentStudents) =>
+      currentStudents.filter(
+        (item) => item.id !== studentId
+      )
+    );
+
+    alert("Student deleted successfully.");
+  } catch (error) {
+    console.error(
+      "Failed to delete student from Firebase:"
+    );
+    console.error("Error code:", error?.code);
+    console.error(
+      "Error message:",
+      error?.message
+    );
+    console.error(error);
+
+    alert(
+      `Failed to delete student.\n\n${
+        error?.message ||
+        "Unknown Firebase error"
+      }`
+    );
+  }
+};
   // ==========================================
   // VIEW APPLICATION
   // ==========================================
@@ -598,63 +647,118 @@ dateOfBirth:
   // REJECT APPLICATION
   // ==========================================
   const rejectApplication = async (application) => {
-    const confirmed = window.confirm(
-      `Reject ${application.name || application.id}?`
+  const confirmed = window.confirm(
+    `Reject ${application.name || application.id}?`
+  );
+
+  if (!confirmed) return;
+
+  try {
+    setProcessingApplicationId(
+      application.firestoreId
     );
 
-    if (!confirmed) return;
-
-    try {
-      setProcessingApplicationId(
-        application.firestoreId
-      );
-
-      await writeBatch(db)
-        .delete(
-          doc(
-            db,
-            "attendanceStudentApplications",
-            application.firestoreId
-          )
+    // ------------------------------------------
+    // 1. DELETE PENDING APPLICATION FROM FIREBASE
+    // ------------------------------------------
+    await writeBatch(db)
+      .delete(
+        doc(
+          db,
+          "attendanceStudentApplications",
+          application.firestoreId
         )
-        .commit();
+      )
+      .commit();
 
-      setApplications(
-        (currentApplications) =>
-          currentApplications.filter(
-            (item) =>
-              item.firestoreId !==
-              application.firestoreId
-          )
-      );
+    console.log(
+      "Pending application deleted from Firebase:",
+      application.firestoreId
+    );
 
-      alert("Application rejected.");
+    // ------------------------------------------
+    // 2. DELETE SUPABASE PHOTOS
+    // ------------------------------------------
+    const imageUrls = [
+      application.profileImage,
+      application.originalProfileImage,
+    ].filter(Boolean);
 
-      console.log(
-        "Student application rejected:",
-        application
-      );
-    } catch (error) {
-      console.error(
-        "Failed to reject application:"
-      );
-      console.error("Error code:", error?.code);
-      console.error(
-        "Error message:",
-        error?.message
-      );
-      console.error(error);
+    if (imageUrls.length > 0) {
+      try {
+        const response = await fetch(
+          "https://japan-job-system-backend-production.up.railway.app/api/delete-images",
+          {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify({
+              urls: imageUrls,
+            }),
+          }
+        );
 
-      alert(
-        `Failed to reject application.\n\n${
-          error?.message ||
-          "Unknown Firebase error"
-        }`
-      );
-    } finally {
-      setProcessingApplicationId(null);
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+          console.error(
+            "Failed to delete application photos from Supabase:",
+            result
+          );
+        } else {
+          console.log(
+            "Application photos deleted from Supabase:",
+            result.deleted
+          );
+        }
+      } catch (imageError) {
+        console.error(
+          "Supabase photo deletion request failed:",
+          imageError
+        );
+      }
     }
-  };
+
+    // ------------------------------------------
+    // 3. UPDATE UI
+    // ------------------------------------------
+    setApplications(
+      (currentApplications) =>
+        currentApplications.filter(
+          (item) =>
+            item.firestoreId !==
+            application.firestoreId
+        )
+    );
+
+    alert("Application rejected.");
+
+    console.log(
+      "Student application rejected:",
+      application
+    );
+  } catch (error) {
+    console.error(
+      "Failed to reject application:"
+    );
+    console.error("Error code:", error?.code);
+    console.error(
+      "Error message:",
+      error?.message
+    );
+    console.error(error);
+
+    alert(
+      `Failed to reject application.\n\n${
+        error?.message ||
+        "Unknown Firebase error"
+      }`
+    );
+  } finally {
+    setProcessingApplicationId(null);
+  }
+};
 
   // ==========================================
   // STUDENT INITIAL
