@@ -1,14 +1,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
-import {
-  collection,
-  onSnapshot,
-  doc,
-  updateDoc,
-  deleteDoc,
-  serverTimestamp,
-} from "firebase/firestore";
+import { collection, onSnapshot } from "firebase/firestore";
 
 import { db, auth } from "../firebase/firebase";
 import "./DormitoryManagement.css";
@@ -512,51 +505,60 @@ const saveEditedApplication = async (e) => {
     return;
   }
 
-  let age = today.getFullYear() - birth.getFullYear();
-
-  if (
-    today.getMonth() < birth.getMonth() ||
-    (today.getMonth() === birth.getMonth() &&
-      today.getDate() < birth.getDate())
-  ) {
-    age--;
-  }
-
   try {
     setUpdatingId(editingApplication.id);
     setError("");
 
-    await updateDoc(
-      doc(db, "dormitoryApplications", editingApplication.id),
+    const currentUser = auth.currentUser;
+
+    if (!currentUser) {
+      throw new Error("Please log in again.");
+    }
+
+    const token = await currentUser.getIdToken();
+
+    const response = await fetch(
+      `${API_BASE_URL}/api/dormitory/${encodeURIComponent(editingApplication.id)}`,
       {
-        name: editForm.name.trim(),
-        age,
-        dateOfBirth: editForm.dateOfBirth,
-        fatherName: editForm.fatherName.trim(),
-        motherName: editForm.motherName.trim(),
-        nrcNumber: editNrcNumber,
-        ethnicity: editForm.ethnicity.trim(),
-        religion: editForm.religion.trim(),
-        occupation: editForm.occupation.trim(),
-        originRegion: editForm.originRegion.trim(),
-        dormitoryNumber: editForm.dormitoryNumber,
-        updatedAt: serverTimestamp(),
+        method: "PATCH",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify({
+          name: editForm.name.trim(),
+          dateOfBirth: editForm.dateOfBirth,
+          fatherName: editForm.fatherName.trim(),
+          motherName: editForm.motherName.trim(),
+          nrcNumber: editNrcNumber,
+          ethnicity: editForm.ethnicity.trim(),
+          religion: editForm.religion.trim(),
+          occupation: editForm.occupation.trim(),
+          originRegion: editForm.originRegion.trim(),
+          dormitoryNumber: editForm.dormitoryNumber,
+        }),
       }
     );
+
+    const result = await response.json();
+
+    if (!response.ok || !result.success) {
+      throw new Error(result.message || "Unable to save changes.");
+    }
 
     setEditingApplication(null);
     setEditForm({});
   } catch (err) {
     console.error("Dormitory edit error:", err);
-    setError("Unable to save changes. Please try again.");
+    setError(err.message || "Unable to save changes. Please try again.");
   } finally {
     setUpdatingId("");
   }
 };
 
-    const deleteApplication = async (application) => {
+const deleteApplication = async (application) => {
   const confirmed = window.confirm(
-    `Are you sure you want to permanently delete ${application.name}?`
+    `Are you sure you want to permanently delete ${application.name} and all related payment records and history? This action cannot be undone.`
   );
 
   if (!confirmed) return;
@@ -565,16 +567,37 @@ const saveEditedApplication = async (e) => {
     setDeletingId(application.id);
     setError("");
 
-    await deleteDoc(
-      doc(db, "dormitoryApplications", application.id)
+    const currentUser = auth.currentUser;
+
+    if (!currentUser) {
+      throw new Error("Please log in again.");
+    }
+
+    const token = await currentUser.getIdToken();
+
+    const response = await fetch(
+      `${API_BASE_URL}/api/dormitory/${encodeURIComponent(application.id)}`,
+      {
+        method: "DELETE",
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      }
     );
+
+    const result = await response.json();
+
+    if (!response.ok || !result.success) {
+      throw new Error(result.message || "Unable to delete application.");
+    }
   } catch (err) {
     console.error("Dormitory delete error:", err);
-    setError("Unable to delete this application. Please try again.");
+    setError(err.message || "Unable to delete this application. Please try again.");
   } finally {
     setDeletingId("");
   }
 };
+
 
   
 const changeStatus = async (application, newStatus) => {
