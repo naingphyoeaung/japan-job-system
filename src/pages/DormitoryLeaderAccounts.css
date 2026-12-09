@@ -1,0 +1,431 @@
+﻿.dorm-account-page {
+  width: 100%;
+  min-height: calc(100vh - 70px);
+  padding: 28px;
+  box-sizing: border-box;
+  background: #f7f8fc;
+  color: #20263a;
+}
+
+.dorm-account-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 18px;
+  margin-bottom: 24px;
+}
+
+.dorm-account-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #5969b8;
+}
+
+.dorm-account-title h1 {
+  margin: 0;
+  color: #20263a;
+  font-size: 25px;
+  font-weight: 700;
+}
+
+.dorm-account-header p {
+  margin: 8px 0 0;
+  color: #7b8499;
+  font-size: 14px;
+}
+
+.dorm-account-header-actions,
+.dorm-account-form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.dorm-account-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 14px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 650;
+  cursor: pointer;
+  transition: background .2s ease, border-color .2s ease;
+}
+
+.dorm-account-button:disabled {
+  opacity: .55;
+  cursor: not-allowed;
+}
+
+.dorm-account-button.primary {
+  background: #5969b8;
+  color: #fff;
+}
+
+.dorm-account-button.primary:hover:not(:disabled) {
+  background: #4858a6;
+}
+
+.dorm-account-button.secondary {
+  border-color: #dfe4f1;
+  background: #fff;
+  color: #46558f;
+}
+
+.dorm-account-button.secondary:hover:not(:disabled) {
+  background: #f3f5fc;
+}
+
+.dorm-account-button.danger {
+  border-color: #fecaca;
+  background: #fff1f2;
+  color: #b42332;
+}
+
+.dorm-account-button.danger:hover:not(:disabled) {
+  background: #ffe4e6;
+}
+
+.dorm-account-summary {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: fit-content;
+  min-width: 210px;
+  margin-bottom: 24px;
+  padding: 15px 19px;
+  border: 1px solid #e8ebf3;
+  border-radius: 13px;
+  background: #fff;
+}
+
+.dorm-account-summary-icon,
+.dorm-account-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border-radius: 12px;
+  background: #eef1ff;
+  color: #5969b8;
+}
+
+.dorm-account-summary-icon {
+  width: 44px;
+  height: 44px;
+}
+
+.dorm-account-summary strong,
+.dorm-account-summary span {
+  display: block;
+}
+
+.dorm-account-summary strong {
+  font-size: 19px;
+}
+
+.dorm-account-summary span {
+  margin-top: 3px;
+  color: #8991a4;
+  font-size: 12px;
+}
+
+.dorm-account-alert {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 17px;
+  padding: 13px 15px;
+  border-radius: 10px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.dorm-account-alert.error {
+  border: 1px solid #fecaca;
+  background: #fff1f2;
+  color: #b42332;
+}
+
+.dorm-account-alert.success {
+  border: 1px solid #bbf7d0;
+  background: #f0fdf4;
+  color: #167447;
+}
+
+.dorm-account-panel {
+  margin-bottom: 22px;
+  padding: 22px;
+  border: 1px solid #e8ebf3;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 4px 18px rgba(42, 55, 90, .04);
+}
+
+.dorm-account-section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.dorm-account-section-heading h2 {
+  margin: 0;
+  font-size: 19px;
+}
+
+.dorm-account-section-heading p {
+  margin: 6px 0 0;
+  color: #8991a4;
+  font-size: 13px;
+}
+
+.dorm-account-section-heading > span {
+  padding: 7px 11px;
+  border-radius: 20px;
+  background: #eef1ff;
+  color: #5969b8;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.dorm-account-create-form {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 17px;
+}
+
+.dorm-account-create-form label,
+.dorm-account-controls label,
+.dorm-account-reset label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  color: #424b63;
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.dorm-account-page input,
+.dorm-account-page select {
+  width: 100%;
+  min-width: 0;
+  min-height: 42px;
+  box-sizing: border-box;
+  padding: 9px 11px;
+  border: 1px solid #dfe4ef;
+  border-radius: 9px;
+  outline: none;
+  background: #fff;
+  color: #20263a;
+  font: inherit;
+  font-weight: 400;
+}
+
+.dorm-account-page input:focus,
+.dorm-account-page select:focus {
+  border-color: #7888d1;
+  box-shadow: 0 0 0 3px rgba(89, 105, 184, .1);
+}
+
+.dorm-account-page input:disabled,
+.dorm-account-page select:disabled {
+  background: #f4f5f8;
+  cursor: not-allowed;
+}
+
+.dorm-account-create-form small {
+  color: #8991a4;
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+.dorm-account-form-actions {
+  grid-column: 1 / -1;
+  justify-content: flex-end;
+  padding-top: 4px;
+}
+
+.dorm-account-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.dorm-account-card {
+  min-width: 0;
+  padding: 18px;
+  border: 1px solid #e8ebf3;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.dorm-account-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.dorm-account-user {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+}
+
+.dorm-account-avatar {
+  width: 42px;
+  height: 42px;
+}
+
+.dorm-account-user strong,
+.dorm-account-user span {
+  display: block;
+  overflow-wrap: anywhere;
+}
+
+.dorm-account-user strong {
+  font-size: 15px;
+}
+
+.dorm-account-user span {
+  margin-top: 4px;
+  color: #8991a4;
+  font-size: 12px;
+}
+
+.dorm-account-status {
+  flex-shrink: 0;
+  padding: 6px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.dorm-account-status.active {
+  background: #ecfdf3;
+  color: #167447;
+}
+
+.dorm-account-status.inactive {
+  background: #fff1f2;
+  color: #b42332;
+}
+
+.dorm-account-controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.dorm-account-controls .dorm-account-button {
+  white-space: nowrap;
+}
+
+.dorm-account-reset {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 10px;
+  padding-top: 15px;
+  border-top: 1px solid #edf0f5;
+}
+
+.dorm-account-reset label > span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.dorm-account-card-footer {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 16px;
+}
+
+.dorm-account-loading,
+.dorm-account-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 130px;
+  color: #8991a4;
+  font-size: 13px;
+  text-align: center;
+}
+
+.dorm-account-spin {
+  animation: dorm-account-rotate 1s linear infinite;
+}
+
+@keyframes dorm-account-rotate {
+  to { transform: rotate(360deg); }
+}
+
+@media (max-width: 900px) {
+  .dorm-account-create-form {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .dorm-account-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .dorm-account-page {
+    padding: 18px 13px;
+  }
+
+  .dorm-account-header {
+    flex-direction: column;
+  }
+
+  .dorm-account-header-actions {
+    width: 100%;
+  }
+
+  .dorm-account-header-actions .dorm-account-button {
+    flex: 1;
+  }
+
+  .dorm-account-title h1 {
+    font-size: 20px;
+  }
+
+  .dorm-account-panel {
+    padding: 16px 13px;
+  }
+
+  .dorm-account-create-form {
+    grid-template-columns: 1fr;
+  }
+
+  .dorm-account-controls,
+  .dorm-account-reset {
+    grid-template-columns: 1fr;
+  }
+
+  .dorm-account-controls .dorm-account-button,
+  .dorm-account-reset .dorm-account-button {
+    width: 100%;
+  }
+
+  .dorm-account-card-top {
+    align-items: flex-start;
+  }
+}
