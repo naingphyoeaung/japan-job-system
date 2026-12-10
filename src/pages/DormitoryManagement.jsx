@@ -1,7 +1,8 @@
 
 import { useEffect, useMemo, useState } from "react";
+import { onAuthStateChanged } from "firebase/auth";
 import { Link } from "react-router-dom";
-import { collection, onSnapshot } from "firebase/firestore";
+import { collection, onSnapshot, query, where } from "firebase/firestore";
 
 import { db, auth } from "../firebase/firebase";
 import "./DormitoryManagement.css";
@@ -345,6 +346,8 @@ function parseNrc(value = "") {
 
 function DormitoryManagement() {
   const [applications, setApplications] = useState([]);
+  const [userRole, setUserRole] = useState("");
+  const [leaderDormitoryIds, setLeaderDormitoryIds] = useState([]);
   const [activeStatus, setActiveStatus] = useState("Pending");
   const [dormitoryFilter, setDormitoryFilter] = useState("All");
   const [search, setSearch] = useState("");
@@ -371,28 +374,93 @@ const editNrcNumber =
     : "";
 
   useEffect(() => {
-    const applicationsRef = collection(db, "dormitoryApplications");
+    let unsubscribeSnapshot = null;
+    let active = true;
 
-    const unsubscribe = onSnapshot(
-      applicationsRef,
-      (snapshot) => {
-        const records = snapshot.docs.map((item) => ({
-          ...item.data(),
-          id: item.id,
-        }));
-
-        setApplications(records);
-        setLoading(false);
-        setError("");
-      },
-      (err) => {
-        console.error("Dormitory applications error:", err);
-        setError("Unable to load dormitory applications.");
-        setLoading(false);
+    const unsubscribeAuth = onAuthStateChanged(auth, async (currentUser) => {
+      if (unsubscribeSnapshot) {
+        unsubscribeSnapshot();
+        unsubscribeSnapshot = null;
       }
-    );
 
-    return () => unsubscribe();
+      if (!currentUser) {
+        setLoading(false);
+        setError("Please sign in again.");
+        return;
+      }
+
+      try {
+        const tokenResult = await currentUser.getIdTokenResult(true);
+        if (!active) return;
+
+        const role = tokenResult.claims.role || "";
+        const assignedIds =
+          role === "dormitoryLeader"
+            ? [String(tokenResult.claims.dormitoryNumber || "")].filter(
+                (id) => DORMITORIES.includes(id)
+              )
+            : Array.isArray(tokenResult.claims.dormitoryIds)
+              ? tokenResult.claims.dormitoryIds
+                  .map(String)
+                  .filter((id) => DORMITORIES.includes(id))
+              : [];
+
+        setUserRole(role);
+        setLeaderDormitoryIds(assignedIds);
+        setLoading(true);
+        setError("");
+
+        let applicationsQuery;
+
+        if (role === "admin") {
+          applicationsQuery = collection(db, "dormitoryApplications");
+          setDormitoryFilter("All");
+        } else if (
+          (role === "teacher" || role === "dormitoryLeader") &&
+          assignedIds.length > 0
+        ) {
+          applicationsQuery = query(
+            collection(db, "dormitoryApplications"),
+            where("dormitoryNumber", "in", assignedIds)
+          );
+          setDormitoryFilter(assignedIds[0]);
+        } else {
+          setApplications([]);
+          setLoading(false);
+          setError("You do not have permission to view dormitory records.");
+          return;
+        }
+
+        unsubscribeSnapshot = onSnapshot(
+          applicationsQuery,
+          (snapshot) => {
+            const records = snapshot.docs.map((item) => ({
+              ...item.data(),
+              id: item.id,
+            }));
+
+            setApplications(records);
+            setLoading(false);
+            setError("");
+          },
+          (err) => {
+            console.error("Dormitory applications error:", err);
+            setError("Unable to load dormitory applications.");
+            setLoading(false);
+          }
+        );
+      } catch (err) {
+        console.error("Dormitory role loading error:", err);
+        setLoading(false);
+        setError("Unable to verify your dormitory permissions.");
+      }
+    });
+
+    return () => {
+      active = false;
+      unsubscribeAuth();
+      if (unsubscribeSnapshot) unsubscribeSnapshot();
+    };
   }, []);
 
   const statusCounts = useMemo(() => {
@@ -674,7 +742,7 @@ const changeStatus = async (application, newStatus) => {
           <strong>{applications.length}</strong>
         </div>
         <Link
-  to="/dormitory/monthly-confirmation"
+  to={userRole === "dormitoryLeader" ? "/dormitory-leader/monthly-confirmation" : "/dormitory/monthly-confirmation"}
   className="dormitory-monthly-open-button"
 >
   Monthly Confirmation →
@@ -722,8 +790,10 @@ const changeStatus = async (application, newStatus) => {
   value={dormitoryFilter}
   onChange={(e) => setDormitoryFilter(e.target.value)}
 >
-  <option value="All">All Dormitories</option>
-  {DORMITORIES.map((number) => (
+  {userRole === "admin" && (
+    <option value="All">All Dormitories</option>
+  )}
+  {(userRole === "admin" ? DORMITORIES : leaderDormitoryIds).map((number) => (
     <option key={number} value={number}>
       Dormitory {number}
     </option>
@@ -817,6 +887,7 @@ const changeStatus = async (application, newStatus) => {
       Edit
     </button>
 
+    {userRole === "admin" && (
     <button
       type="button"
       className="dormitory-delete-button"
@@ -825,6 +896,7 @@ const changeStatus = async (application, newStatus) => {
     >
       {deletingId === item.id ? "Deleting..." : "Delete"}
     </button>
+    )}
 
     {activeStatus === "Pending" && (
       <>
@@ -1042,6 +1114,7 @@ const changeStatus = async (application, newStatus) => {
               value={editForm.dormitoryNumber || ""}
               onChange={handleEditChange}
               required
+              disabled={userRole === "dormitoryLeader"}
             >
               <option value="">အဆောင် ရွေးချယ်ပါ</option>
               {DORMITORIES.map((number) => (
